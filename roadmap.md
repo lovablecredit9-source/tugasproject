@@ -1,8 +1,9 @@
 # Pengembangan game
-- [ ] Beranda, peta lima pulau, navigasi dan interaksi.
-- [ ] Halaman prestasi, materi, profil, dan pengaturan.
-- [ ] PWA offline dengan pengamanan pratinjau dan pusat unduhan.
-- [ ] Konfigurasi Android dan dokumentasi.
-- [ ] Pengujian fungsi dan tampilan mobile/desktop.
-- [ ] Aset resmi dan referensi dosen — menunggu akses/unggahan.
-- [ ] APK final — menunggu build Android yang berhasil.
+- [x] Beranda, peta lima pulau, navigasi dan interaksi.
+- [x] Halaman prestasi, materi, profil, dan pengaturan.
+- [x] Konfigurasi PWA offline dengan pengamanan pratinjau dan pusat unduhan.
+- [x] Konfigurasi/platform Android, ikon, splash, dan dokumentasi.
+- [x] Pengujian fungsi dan tampilan mobile/tablet/desktop.
+- [x] Aset resmi dan referensi dosen diperoleh dari Google Drive.
+- [ ] Verifikasi instalasi dan offline — menunggu penerbitan HTTPS.
+- [ ] Sinkronisasi dan APK final — menunggu keluaran build production dan Android SDK/JDK.

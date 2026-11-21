@@ -8,9 +8,60 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
+  vite: {
+    plugins: [
+      VitePWA({
+        strategies: "generateSW",
+        registerType: "autoUpdate",
+        injectRegister: null,
+        manifest: false,
+        filename: "sw.js",
+        outDir: "dist/client",
+        devOptions: { enabled: false },
+        integration: { closeBundleOrder: "post" },
+        workbox: {
+          globDirectory: "dist/client",
+          globPatterns: ["**/*.{js,css,html,png,webmanifest}"],
+          maximumFileSizeToCacheInBytes: 5000000,
+          navigateFallbackDenylist: [/^\/~oauth/, /^\/api/],
+          runtimeCaching: [
+            {
+              urlPattern: ({ request, url }) =>
+                request.mode === "navigate" &&
+                !url.pathname.startsWith("/~oauth") &&
+                !url.pathname.startsWith("/api"),
+              handler: "NetworkFirst",
+              options: { cacheName: "adventure-pages" },
+            },
+            {
+              urlPattern: ({ url, sameOrigin }) =>
+                sameOrigin && url.pathname.startsWith("/__l5e/assets-v1/"),
+              handler: "CacheFirst",
+              options: { cacheName: "adventure-images" },
+            },
+            {
+              urlPattern: ({ url, sameOrigin }) =>
+                sameOrigin && /\/assets\/.+-[a-zA-Z0-9_-]+\.(js|css)$/.test(url.pathname),
+              handler: "CacheFirst",
+              options: { cacheName: "adventure-static" },
+            },
+          ],
+        },
+      }),
+    ],
+  },
   tanstackStart: {
+    pages: [
+      { path: "/" },
+      { path: "/peta" },
+      { path: "/prestasi" },
+      { path: "/materi" },
+      { path: "/profil" },
+    ],
+    prerender: { enabled: true, autoStaticPathsDiscovery: false },
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },

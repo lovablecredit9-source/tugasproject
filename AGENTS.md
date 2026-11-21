@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep TanStack file routes and the root GameShell; this preserves framework navigation and shared player/settings state.
+- Keep demo game rules in src/lib/game/data.ts and test concrete values; gameplay expansion must not silently change initial access.
+- Use official asset pointers for all game illustrations; Android packaging materializes them after building for local access.
+- Offline registration belongs only in src/lib/pwa.ts with preview guards; generate the service worker through vite-plugin-pwa.
+- Prerender public content pages and flatten dist/client only for Android packaging; never replace the hosted SSR build.
