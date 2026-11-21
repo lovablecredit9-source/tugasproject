@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "theme-color", content: "#36aef4" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "Petualangan Bangun Datar" },
       { name: "description", content: "Game edukasi bangun datar untuk anak SD kelas 2–3." },
       { name: "author", content: "Lovable" },

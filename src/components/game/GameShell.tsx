@@ -48,6 +48,15 @@ export function ProgressBar({
     </div>
   );
 }
+export function SkyClouds() {
+  return (
+    <div className="sky-clouds" aria-hidden="true">
+      <span />
+      <span />
+      <span />
+    </div>
+  );
+}
 export function MissionCard() {
   const { notice } = useGame();
   return (

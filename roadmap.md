@@ -5,6 +5,8 @@
 - [x] Konfigurasi/platform Android, ikon, splash, dan dokumentasi.
 - [x] Pengujian fungsi dan tampilan mobile/tablet/desktop.
 - [x] Aset resmi dan referensi dosen diperoleh dari Google Drive.
+- [x] Revisi tampilan: Beranda satu dunia, Peta lima pulau terhubung dengan level di atas pulau, navigasi aman layar Android.
+- [ ] APK perlu dibangun ulang agar memuat tampilan baru — snapshot lama masih tampilan sebelumnya.
 - [ ] Verifikasi instalasi dan offline — menunggu penerbitan HTTPS.
 - [x] APK debug nyata dibangun dengan JDK 21/SDK 36/Gradle; memakai snapshot lokal mandiri, bukan keluaran web production.
 - [x] Identitas, tanda tangan, integritas ZIP, lima halaman, sepuluh aset resmi, dan navigasi paket diverifikasi; APK disediakan sebagai unduhan.
