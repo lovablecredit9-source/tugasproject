@@ -6,4 +6,6 @@
 - [x] Pengujian fungsi dan tampilan mobile/tablet/desktop.
 - [x] Aset resmi dan referensi dosen diperoleh dari Google Drive.
 - [ ] Verifikasi instalasi dan offline — menunggu penerbitan HTTPS.
-- [ ] Sinkronisasi dan APK final — menunggu keluaran build production dan Android SDK/JDK.
+- [x] APK debug nyata dibangun dengan JDK 21/SDK 36/Gradle; memakai snapshot lokal mandiri, bukan keluaran web production.
+- [x] Identitas, tanda tangan, integritas ZIP, lima halaman, sepuluh aset resmi, dan navigasi paket diverifikasi; APK disediakan sebagai unduhan.
+- [ ] Uji pemasangan dan pembukaan native — emulator tanpa akselerasi belum menyelesaikan boot; perlu HP atau emulator siap.

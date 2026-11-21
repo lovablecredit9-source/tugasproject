@@ -15,7 +15,8 @@ React 19, TypeScript, Vite, TanStack Start/Router, Tailwind CSS, vite-plugin-pwa
 - Profil, saldo, misi, koleksi, dan lencana merupakan data contoh, bukan kemajuan tersimpan.
 - Instalasi web dengan dialog browser bila tersedia; petunjuk manual bila tidak.
 - PWA offline dikonfigurasi untuk halaman publik dan gambar yang telah dibuka. Tidak aktif di pratinjau Lovable.
-- Konfigurasi Capacitor dan platform Android tersedia. **APK belum dibuat**, tombol unduh dinonaktifkan sampai file nyata tersedia.
+- **APK debug nyata telah dibangun dengan Gradle** dan disediakan sebagai lampiran unduhan. Ini paket debug dari snapshot keluaran lokal yang sudah dikompilasi, bukan build web production/release. Website dan desain tidak diubah.
+- Pusat unduhan dalam game belum dihubungkan ke hosting APK; gunakan lampiran file yang diberikan, bukan tombol yang masih nonaktif.
 
 ## Struktur
 ```
@@ -47,6 +48,26 @@ Sumber: folder Google Drive dosen `18JvpvQAJYU2sWdVokLbijEkRob5aglIw`. Beranda, 
 Terbitkan aplikasi di HTTPS. Pada Chrome Android, buka Profil → Install Sekarang. Jika dialog tidak didukung, gunakan menu ⋮ → Instal aplikasi/Tambahkan ke layar utama. Ikon dan mode standalone disediakan oleh manifest; splash mengikuti kemampuan sistem. Buka halaman dan gambar saat online terlebih dahulu sebelum mencoba offline. Offline dan dialog instalasi **belum diverifikasi pada domain terbit**. Pratinjau sengaja tidak mendaftarkan service worker.
 
 ## Android Studio dan APK
+### APK debug yang dihasilkan
+- Hasil: `android/app/build/outputs/apk/debug/app-debug.apk`.
+- App ID: `com.petualanganbangundatar.game`; nama: Petualangan Bangun Datar; minimum Android 7.0 (API 24).
+- Build: `assembleDebug` berhasil dengan JDK 21, Android SDK 36, dan Gradle 8.14.3. Tanda tangan debug diverifikasi dengan `apksigner`.
+- Keluaran production hosted dilaporkan berhasil oleh pemeriksaan Lovable, tetapi berkas hasilnya tidak tersedia di terminal dan URL preview mengembalikan 401. Tidak menjalankan ulang build website secara manual di sandbox.
+- Sebagai pengganti **khusus APK debug**, `scripts/snapshot-android.mjs` mengambil HTML lima halaman, chunk yang sudah dikompilasi, gambar resmi, dan font dari pratinjau lokal; menonaktifkan transport reload dan mengarahkan pemuatan halaman ke chunk lokal. Tidak memerlukan server pratinjau setelah dikemas. Jangan gunakan snapshot sebagai rilis production.
+- Isi APK diperiksa lewat `python3 scripts/verify-apk.py`; Beranda → Mulai → Peta, lima pulau, level terbuka/terkunci, seluruh menu dan pengaturan diuji dari isi paket tanpa server game; tidak ditemukan error JavaScript. Sembilan tes aturan/navigasi lulus.
+- APK berukuran 7.859.822 byte (7,50 MiB), SHA-256 `3ea85676b71a5d0842d1597e271529461618786e7d070123cd8f0411f288dde3`. Salinan unduhan bernama `Petualangan-Bangun-Datar-debug.apk`.
+- **Pemasangan dan pembukaan native belum terverifikasi**: emulator tersedia tetapi boot tanpa akselerasi belum selesai; percobaan install belum dapat mengakses layanan package Android. Pengujian pada HP tetap diperlukan. Jangan menyimpulkan kompatibilitas semua HP dari keberhasilan Gradle atau pengujian browser.
+- Instalasi HP: unduh lampiran APK, buka file, lalu izinkan "Instal aplikasi tidak dikenal" untuk browser/pengelola berkas bila diminta. Paket debug untuk pengujian, bukan distribusi Play Store.
+
+Untuk mengulangi paket debug lokal ketika keluaran production belum tersedia:
+```sh
+node scripts/snapshot-android.mjs
+npx cap sync android
+cd android
+./gradlew assembleDebug
+```
+Pada Windows gunakan `gradlew.bat assembleDebug`. Snapshot hanya boleh dibuat ketika server lokal berjalan dan `dist/client/index.html` production belum tersedia. Paket production tetap mengikuti langkah berikut.
+
 Pasang Node.js, Android Studio, Android SDK dan JDK sesuai persyaratan Capacitor 8.
 ```sh
 npm install @capacitor/core @capacitor/cli @capacitor/android
@@ -70,4 +91,4 @@ Jalankan `cap add` **hanya jika folder android belum ada**. Persiapan menyalin H
 `npm run test` menguji aturan awal, level terkunci, batas PWA, navigasi dan hook mobile. Periksa Beranda → Mulai → Peta → Level 1 → level terkunci → kembali; kelima tab; pengaturan; pusat unduhan. Uji 360px, tablet, dan desktop; pastikan tidak ada horizontal scroll atau navigasi menutup konten. Setelah publikasi, uji instalasi, standalone, offline, pembaruan dan `/~oauth` yang tidak dicache. APK harus diuji terpisah.
 
 ## GitHub
-Hubungkan satu repository public untuk kelompok melalui Lovable. Commit source, pointer aset, konfigurasi dan dokumentasi; jangan commit node_modules, dist, token, password, keystore atau local.properties. Source tersedia pada repository proyek ini; tidak ada APK final dalam repository.
+Hubungkan satu repository public untuk kelompok melalui Lovable. Commit source, pointer aset, konfigurasi dan dokumentasi; jangan commit node_modules, dist, token, password, keystore atau local.properties. APK debug disediakan sebagai file unduhan terpisah, bukan dimasukkan ke repository source.

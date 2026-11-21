@@ -35,3 +35,4 @@ use the editor.
 - Use official asset pointers for all game illustrations; Android packaging materializes them after building for local access.
 - Offline registration belongs only in src/lib/pwa.ts with preview guards; generate the service worker through vite-plugin-pwa.
 - Prerender public content pages and flatten dist/client only for Android packaging; never replace the hosted SSR build.
+- When production artifacts are unavailable, Android debug may capture already-compiled local pages with scripts/snapshot-android.mjs; label the artifact as a non-production snapshot and exclude live reload so it runs independently.
