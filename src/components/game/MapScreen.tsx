@@ -3,7 +3,9 @@ import { Link } from "@tanstack/react-router";
 import { ArrowLeft, LockKeyhole, Star, Gem, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { islands, isLevelUnlocked } from "@/lib/game/data";
-import { ProgressBar, SkyClouds, useGame } from "./GameShell";
+import { ProgressBar, useGame } from "./GameShell";
+import portrait from "@/assets/backgrounds/map-portrait.png.asset.json";
+import landscape from "@/assets/backgrounds/map-landscape.png.asset.json";
 import { islandLayouts, mapCanvas, mapPaths } from "./mapLayout";
 
 export function MapScreen() {
@@ -16,8 +18,11 @@ export function MapScreen() {
         : `Selesaikan level sebelumnya untuk membuka Level ${level}.`,
     );
   return (
-    <section className="map-screen">
-      <SkyClouds />
+    <section className="map-screen uploaded-map">
+      <picture className="map-scenery" aria-hidden="true">
+        <source media="(min-width: 900px)" srcSet={landscape.url} />
+        <img src={portrait.url} alt="" fetchPriority="high" draggable={false} />
+      </picture>
       <div className="map-heading">
         <Button asChild variant="secondary" size="icon" aria-label="Kembali ke Beranda">
           <Link to="/">
@@ -66,8 +71,8 @@ export function MapScreen() {
                 loading={i < 2 ? "eager" : "lazy"}
                 draggable={false}
               />
-              <h2 className="sr-only">
-                {i + 1}. {island.name}: {island.theme}
+              <h2 className="island-name">
+                {i + 1}. {island.name}
               </h2>
               {layout.spots.map(([x, y], j) => {
                 const level = island.first + j;

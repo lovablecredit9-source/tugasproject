@@ -1,4 +1,5 @@
 # Pengembangan game
+- [x] Gunakan sembilan unggahan baru: latar Beranda/Peta HP dan desktop serta lima pulau terpisah; sembilan tes lulus dan layar 360/375/390/412/1280 diverifikasi.
 - [x] Beranda, peta lima pulau, navigasi dan interaksi.
 - [x] Halaman prestasi, materi, profil, dan pengaturan.
 - [x] Konfigurasi PWA offline dengan pengamanan pratinjau dan pusat unduhan.

@@ -1,8 +1,8 @@
-import bentuk from "@/assets/islands/pulau-bentuk.png.asset.json";
-import hutan from "@/assets/islands/hutan-segi-empat.png.asset.json";
-import gunung from "@/assets/islands/pegunungan-segitiga.png.asset.json";
-import danau from "@/assets/islands/danau-lingkaran.png.asset.json";
-import kastil from "@/assets/islands/kastil-geometri.png.asset.json";
+import bentuk from "@/assets/islands/bentuk-island.webp.asset.json";
+import hutan from "@/assets/islands/hutan-island.webp.asset.json";
+import gunung from "@/assets/islands/segitiga-island.png.asset.json";
+import danau from "@/assets/islands/danau-island.webp.asset.json";
+import kastil from "@/assets/islands/kastil-island.webp.asset.json";
 export const player = {
   name: "Rizki",
   level: 3,

@@ -36,4 +36,5 @@ use the editor.
 - Offline registration belongs only in src/lib/pwa.ts with preview guards; generate the service worker through vite-plugin-pwa.
 - Prerender public content pages and flatten dist/client only for Android packaging; never replace the hosted SSR build.
 - When production artifacts are unavailable, Android debug may capture already-compiled local pages with scripts/snapshot-android.mjs; label the artifact as a non-production snapshot and exclude live reload so it runs independently.
-- Map island placement, level hotspots and connector paths live in src/components/game/mapLayout.ts as percentages of each official island image; level buttons overlay the baked badges so art and interaction stay aligned.
+- Map island placement, level hotspots and connector paths live in src/components/game/mapLayout.ts as percentages of each uploaded island image; align controls with illustrated paths without altering access rules.
+- Use responsive picture sources for uploaded home and map backgrounds; preserve the complete home scene and individual transparent island art so characters and terrain are not cropped.

@@ -1241,3 +1241,122 @@ button:active {
   animation: none !important;
   transition: none !important;
 }
+
+/* Uploaded scenes stay intact; controls remain separate from the illustrations. */
+.uploaded-home {
+  display: block;
+  flex: none;
+  margin-bottom: 0;
+  background: none;
+}
+.uploaded-home .home-world {
+  position: relative;
+  min-height: 0;
+  margin: 0;
+  background: none;
+}
+.uploaded-home .home-world img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+.uploaded-home .mission-position {
+  position: absolute;
+  top: 4px;
+  right: 0;
+}
+.uploaded-home .home-title {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0 10px;
+  width: 100%;
+  max-width: 620px;
+}
+.uploaded-home h1 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 1000;
+  line-height: 1.08;
+  color: var(--gold);
+  text-shadow: 0 3px 0 var(--navy), 2px 0 0 var(--navy), -2px 0 0 var(--navy);
+}
+.uploaded-home .home-title p {
+  margin: 9px 0;
+  font-size: 13px;
+  font-weight: 900;
+  color: var(--navy);
+}
+.uploaded-home .start-button {
+  height: 48px;
+  font-size: 14px;
+}
+.uploaded-map {
+  max-width: none;
+  isolation: isolate;
+}
+.map-scenery {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.map-scenery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+.uploaded-map .map-heading,
+.uploaded-map .island-world {
+  max-width: 1000px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.uploaded-map .island-world {
+  margin-top: 22px;
+}
+.uploaded-map .island img {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+.uploaded-map .island:first-child img {
+  mask-image: radial-gradient(ellipse at 50% 44%, #000 48%, transparent 73%);
+  -webkit-mask-image: radial-gradient(ellipse at 50% 44%, #000 48%, transparent 73%);
+}
+.island-name {
+  position: absolute;
+  top: -15px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 1000;
+  color: var(--navy);
+  text-shadow: 0 2px 0 var(--card);
+}
+.uploaded-map .level-badge {
+  width: 42px;
+  border-width: 2px;
+}
+.uploaded-map .map-path {
+  z-index: 0;
+}
+.uploaded-map .island {
+  z-index: 1;
+}
+@media (min-width: 900px) {
+  .uploaded-home .home-title { top: 14%; }
+  .uploaded-home h1 { font-size: 44px; }
+  .uploaded-home .home-title p { font-size: 17px; }
+  .uploaded-home .start-button { height: 56px; font-size: 17px; }
+  .island-name { font-size: 20px; }
+  .uploaded-map .level-badge { width: 46px; }
+}
