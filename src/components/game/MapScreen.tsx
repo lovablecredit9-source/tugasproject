@@ -7,6 +7,7 @@ import { useProgress } from "@/lib/game/progress";
 import { ProgressBar, useGame } from "./GameShell";
 import portrait from "@/assets/backgrounds/map-portrait.png.asset.json";
 import landscape from "@/assets/backgrounds/map-landscape.png.asset.json";
+import hero from "@/assets/characters/hero-triangle.webp.asset.json";
 import { islandLayouts, mapCanvas, mapPaths } from "./mapLayout";
 
 export function MapScreen() {
@@ -79,7 +80,11 @@ export function MapScreen() {
                 const level = island.first + j;
                 const open = isLevelUnlocked(progress, level);
                 const finished = progress.completed.includes(level);
-                return (
+                const here = level === progress.currentLevel && open;
+                return [
+                  here ? (
+                    <img key={`hero-${level}`} src={hero.url} alt="" aria-hidden="true" className="map-hero" style={{ left: `${x}%`, top: `${y}%` }} />
+                  ) : null,
                   <Button
                     key={level}
                     className={`level-badge ${finished ? "unlocked done" : open ? "unlocked" : "locked"}`}
@@ -89,8 +94,8 @@ export function MapScreen() {
                   >
                     {finished ? <Check /> : open ? <Star fill="currentColor" /> : <LockKeyhole />}
                     <span>{level}</span>
-                  </Button>
-                );
+                  </Button>,
+                ];
               })}
             </section>
           );

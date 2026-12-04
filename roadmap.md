@@ -14,3 +14,4 @@
 - [ ] Uji pemasangan dan pembukaan native — emulator tanpa akselerasi belum menyelesaikan boot; perlu HP atau emulator siap.
 
 - [x] Audit: profil pertama, saldo 0, 30 level bisa dimainkan, progres tersimpan, Beranda penuh
+- [x] Lima tahap permainan nyata (peta → detail → eksplorasi platformer → kuis 5 soal → hasil) untuk 30 level; bot membuktikan semua level dapat diselesaikan.

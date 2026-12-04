@@ -31,10 +31,12 @@ use the editor.
 
 ## Application architecture
 - Keep TanStack file routes and the root GameShell; this preserves framework navigation and shared player/settings state.
-- Keep game rules and level content in src/lib/game/data.ts (tested); player progress persists only via src/lib/game/progress.tsx (single localStorage key) so screens never diverge.
+- Keep game rules in src/lib/game/data.ts, quiz banks in quiz.ts, level maps in levels.ts and physics in platformer.ts (all pure and tested, incl. an autoplay solvability test); player progress persists only via src/lib/game/progress.tsx (single localStorage key) so screens never diverge.
 - Use official asset pointers for all game illustrations; Android packaging materializes them after building for local access.
 - Offline registration belongs only in src/lib/pwa.ts with preview guards; generate the service worker through vite-plugin-pwa.
 - Prerender public content pages and flatten dist/client only for Android packaging; never replace the hosted SSR build.
 - When production artifacts are unavailable, Android debug may capture already-compiled local pages with scripts/snapshot-android.mjs; label the artifact as a non-production snapshot and exclude live reload so it runs independently.
 - Map island placement, level hotspots and connector paths live in src/components/game/mapLayout.ts as percentages of each uploaded island image; align controls with illustrated paths without altering access rules.
 - Use responsive picture sources for uploaded home and map backgrounds; preserve the complete home scene and individual transparent island art so characters and terrain are not cropped.
+- Each level runs as scenes detail → explore (canvas platformer) → quiz → result inside PlayScreen; the canvas loop runs only while the explore scene is mounted and unpaused to keep low-end phones light.
+- Game sounds are synthesized with WebAudio in src/lib/game/sound.ts (no audio files); mute state lives in the progress store.

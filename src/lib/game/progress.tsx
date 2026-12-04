@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { applyResult, newProgress, type Progress } from "./data";
+import { setMuted as setSfxMuted } from "./sound";
 
 const KEY = "pbd-progress-v1";
 type Store = {
@@ -8,6 +9,8 @@ type Store = {
   createProfile: (name: string) => void;
   finishLevel: (level: number, correct: number, total: number) => ReturnType<typeof applyResult>;
   reset: () => void;
+  markExplored: (level: number) => void;
+  setMuted: (muted: boolean) => void;
 };
 const Ctx = createContext<Store | null>(null);
 
@@ -28,6 +31,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setProgress(loadProgress());
     setReady(true);
   }, []);
+  useEffect(() => setSfxMuted(progress.muted), [progress.muted]);
   const save = useCallback((p: Progress) => {
     setProgress(p);
     try {
@@ -46,6 +50,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       return result;
     },
     reset: () => save(newProgress()),
+    markExplored: (level) => {
+      const p = loadProgress();
+      if (!p.explored.includes(level)) save({ ...p, explored: [...p.explored, level].sort((a, b) => a - b) });
+    },
+    setMuted: (muted) => save({ ...loadProgress(), muted }),
   };
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
 }

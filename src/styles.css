@@ -1390,7 +1390,7 @@ button:active {
 .setup-form { display: grid; gap: 10px; text-align: left; font-weight: 800; color: var(--navy); }
 .setup-form input { height: 48px; font-size: 16px; }
 
-.play-screen { max-width: 720px; margin: 0 auto; padding: 8px 12px 24px; }
+.play-screen { width: 100%; max-width: 720px; margin: 0 auto; padding: 8px 12px 24px; }
 .play-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .play-top h1 { margin: 0; font-size: 26px; font-weight: 1000; color: var(--navy); }
 .play-top .adventure-eyebrow { margin: 0; }
@@ -1425,9 +1425,122 @@ button:active {
 @media (min-width: 900px) {
   .uploaded-home { min-height: calc(100dvh - 170px); }
   .uploaded-home .home-world img { object-position: center center; }
-  .play-options { grid-template-columns: repeat(3, 1fr); }
   .play-screen { padding-top: 20px; }
 }
 .play-options .play-option.right { background: var(--green); color: var(--card); }
 .play-options .play-option.wrong { background: var(--destructive); color: var(--card); }
 .profile-setup > button[type="button"]:not(.start-button) { display: none; }
+
+/* ===== Lima tahap permainan: detail, eksplorasi, kuis, hasil ===== */
+.scene-enter { animation: scene-in 0.35s ease-out both; }
+@keyframes scene-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+.play-screen { position: relative; }
+.play-screen.play-wide { max-width: 1180px; padding: 4px 8px 12px; }
+.map-hero {
+  position: absolute; z-index: 9; width: max(34px, 12%); height: auto;
+  transform: translate(-50%, -128%); pointer-events: none;
+  animation: hero-bob 1.4s ease-in-out infinite; filter: drop-shadow(0 3px 2px oklch(0.3 0.1 250 / 0.35));
+}
+@keyframes hero-bob { 50% { translate: 0 -5px; } }
+
+/* Detail level */
+.level-detail .sky-clouds { position: absolute; inset: 0; pointer-events: none; }
+.detail-card { position: relative; grid-template-columns: 1fr; overflow: hidden; }
+.detail-art { position: relative; display: grid; place-items: center; min-height: 170px; }
+.detail-island { width: min(100%, 420px); height: auto; object-fit: contain; animation: hero-bob 4s ease-in-out infinite; }
+.detail-hero { position: absolute; left: 6%; bottom: 0; width: min(28%, 120px); height: auto; object-fit: contain; animation: hero-bob 1.2s ease-in-out infinite; filter: drop-shadow(0 6px 4px oklch(0.3 0.1 250 / 0.3)); }
+.detail-info { display: grid; gap: 10px; justify-items: center; text-align: center; }
+.detail-info h2 { margin: 0; font-size: 24px; font-weight: 1000; color: var(--navy); }
+.detail-goal { margin: 0; color: var(--navy); }
+.detail-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; width: 100%; text-align: left; }
+.detail-list li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; align-items: start; padding: 8px 10px; border-radius: 14px; background: var(--muted); color: var(--navy); font-size: 15px; }
+.detail-list svg { width: 22px; height: 22px; color: var(--primary); }
+.detail-list .star-icon { color: var(--gold); }
+
+/* Eksplorasi */
+.explore-scene { display: grid; gap: 8px; }
+.explore-hud { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+.hud-lives { display: flex; gap: 2px; padding: 6px 8px; border-radius: 16px; background: var(--card); box-shadow: var(--shadow-game); }
+.hud-lives svg { width: 20px; height: 20px; color: var(--muted); }
+.hud-lives svg.on { color: var(--destructive); }
+.hud-mission { min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 6px 12px; border-radius: 16px; background: var(--navy); color: var(--card); text-align: center; }
+.hud-mission strong { min-width: 0; font-size: 12px; font-weight: 1000; line-height: 1.15; }
+.hud-mission b { flex-shrink: 0; font-size: 18px; color: var(--gold); }
+.hud-actions { display: flex; gap: 6px; }
+.hud-sort { display: flex; justify-content: center; gap: 12px; font-weight: 1000; color: var(--navy); }
+.hud-sort span { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 12px; background: var(--card); }
+.explore-canvas-wrap {
+  position: relative; width: 100%; aspect-ratio: 1 / 0.92;
+  max-height: calc(100dvh - 300px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  min-height: 240px; border-radius: 22px; overflow: hidden;
+  box-shadow: 0 6px 0 color-mix(in oklab, var(--navy) 30%, transparent); touch-action: none;
+}
+.explore-canvas { display: block; width: 100%; height: 100%; }
+.explore-toast { position: absolute; left: 50%; top: 10px; translate: -50% 0; margin: 0; max-width: 90%; padding: 6px 14px; border-radius: 14px; background: var(--card); color: var(--navy); font-weight: 900; font-size: 14px; text-align: center; box-shadow: var(--shadow-game); animation: scene-in 0.2s ease-out; }
+.explore-banner { position: absolute; inset: 40% 0 auto; margin: 0; text-align: center; font-size: clamp(22px, 5vw, 40px); font-weight: 1000; color: var(--gold); -webkit-text-stroke: 2px var(--navy); animation: pop-in 0.5s ease-out both; }
+@keyframes pop-in { from { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.12); } to { transform: scale(1); opacity: 1; } }
+.explore-overlay { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; gap: 10px; padding: 16px; background: color-mix(in oklab, var(--navy) 70%, transparent); color: var(--card); text-align: center; }
+.explore-overlay h2 { margin: 0; font-size: 28px; font-weight: 1000; }
+.explore-overlay p { margin: 0; }
+.explore-overlay button { width: min(280px, 90%); }
+.explore-pad { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; user-select: none; -webkit-user-select: none; }
+.pad-move { display: flex; gap: 10px; }
+.pad-button { width: 68px; height: 68px; border-radius: 50%; display: grid; place-items: center; border: 0; background: var(--card); color: var(--navy); box-shadow: 0 5px 0 color-mix(in oklab, var(--navy) 30%, transparent); touch-action: none; cursor: pointer; }
+.pad-button:active { transform: translateY(3px); box-shadow: 0 2px 0 color-mix(in oklab, var(--navy) 30%, transparent); }
+.pad-button svg { width: 32px; height: 32px; }
+.pad-jump { width: 78px; height: 78px; background: var(--gold); box-shadow: var(--shadow-button); }
+.pad-hint { margin: 0; text-align: center; font-size: 12px; font-weight: 800; color: var(--navy); opacity: 0; }
+
+/* Kuis */
+.quiz-card { animation: scene-in 0.3s ease-out both; }
+.quiz-meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-weight: 900; color: var(--navy); font-size: 14px; }
+.quiz-category { padding: 2px 10px; border-radius: 12px; background: var(--muted); color: var(--primary); }
+.quiz-visual { display: flex; justify-content: center; }
+.quiz-row { flex-wrap: wrap; gap: 6px; padding: 10px; border-radius: 16px; background: var(--muted); }
+.quiz-emoji { font-size: 84px; line-height: 1; text-align: center; }
+.play-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.play-option.wrong { animation: shake 0.35s; }
+.play-option.right { animation: pop-in 0.35s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+.play-feedback.ok p:first-child { color: var(--green); }
+.play-feedback.bad p:first-child { color: var(--destructive); }
+.play-explain { font-weight: 700; font-size: 15px; }
+
+/* Hasil */
+.result-card { gap: 12px; }
+.result-title { font-size: 32px; color: var(--orange) !important; -webkit-text-stroke: 1px var(--navy); }
+.result-hero { width: 120px; height: auto; object-fit: contain; }
+.result-hero.cheer { animation: cheer 0.9s ease-in-out infinite; }
+@keyframes cheer { 0%, 100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(-16px) rotate(4deg); } }
+.result-stars svg { animation: pop-in 0.5s ease-out both; }
+.result-stars.lg svg { width: 64px; height: 64px; }
+.result-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.result-grid span { display: grid; padding: 8px 4px; border-radius: 14px; background: var(--muted); color: var(--navy); }
+.result-grid small { font-weight: 800; }
+.result-grid b { font-size: 22px; font-weight: 1000; }
+.result-grid .ok { color: var(--green); }
+.result-grid .bad { color: var(--destructive); }
+
+@media (min-width: 900px) {
+  .detail-card { grid-template-columns: 1.1fr 1fr; align-items: center; }
+  .explore-canvas-wrap { aspect-ratio: 16 / 9; max-height: calc(100dvh - 400px); min-height: 300px; }
+  .pad-hint { opacity: 0.8; }
+  .play-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 370px) {
+  .pad-button { width: 58px; height: 58px; }
+  .pad-jump { width: 66px; height: 66px; }
+  .result-grid b { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-enter, .map-hero, .detail-island, .detail-hero, .result-hero.cheer, .result-stars svg, .quiz-card { animation: none; }
+}
+.motion-off .map-hero, .motion-off .detail-island, .motion-off .detail-hero, .motion-off .result-hero.cheer { animation: none; }
+.uploaded-map .island img.map-hero {
+  position: absolute; width: max(34px, 12%); height: auto; object-fit: contain;
+  mask-image: none; -webkit-mask-image: none;
+}
+.play-option.right { animation: answer-pop 0.35s ease-out; }
+@keyframes answer-pop { 50% { transform: scale(1.05); } }
+.result-grid .ok { color: color-mix(in oklab, var(--green) 70%, var(--navy)); }
+@media (max-width: 899px) { .explore-canvas-wrap { aspect-ratio: 1 / 1.12; } .pad-hint { display: none; } .explore-pad { grid-template-columns: auto auto; justify-content: space-between; } }

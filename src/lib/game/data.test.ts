@@ -35,6 +35,16 @@ describe("Aturan petualangan", () => {
     const twice = applyResult(once, 1, 5, 5).progress;
     expect([twice.stars, twice.diamonds]).toEqual([3, 1]);
   });
+  it("mengulang dengan skor sama tidak menambah XP; skor lebih tinggi hanya menambah selisihnya", () => {
+    const once = applyResult(newProgress(), 1, 3, 5).progress;
+    expect(once.xp).toBe(30);
+    expect(applyResult(once, 1, 3, 5).progress.xp).toBe(30);
+    expect(applyResult(once, 1, 5, 5).progress.xp).toBe(50);
+  });
+  it("setiap level punya 5 kategori soal berbeda", () => {
+    for (let n = 1; n <= 30; n++)
+      expect(getLevelQuestions(n).map((q) => q.category)).toEqual(["Identifikasi", "Klasifikasi", "Ciri-ciri", "Sisi dan sudut", "Kehidupan sehari-hari"]);
+  });
   it("setiap level punya 5 soal dengan kunci jawaban valid dan isi berbeda", () => {
     const seen = new Set<string>();
     for (let n = 1; n <= 30; n++) {

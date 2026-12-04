@@ -3,6 +3,7 @@ import hutan from "@/assets/islands/hutan-island.webp.asset.json";
 import gunung from "@/assets/islands/segitiga-island.png.asset.json";
 import danau from "@/assets/islands/danau-island.webp.asset.json";
 import kastil from "@/assets/islands/kastil-island.webp.asset.json";
+import { buildQuestions } from "./quiz";
 
 export const TOTAL_LEVELS = 30;
 export const LEVELS_PER_ISLAND = 6;
@@ -25,107 +26,15 @@ export const shapes = [
   { name: "Lingkaran", symbol: "○", sides: 0, corners: 0, example: "Jam dinding", fact: "Tidak memiliki sisi lurus dan tidak memiliki sudut." },
 ];
 
-export type Question = { prompt: string; symbol?: string; options: string[]; answer: number };
-type Bank = { prompt: string; symbol?: string; right: string; wrong: string[] };
-
-const banks: Bank[][] = [
-  [
-    { prompt: "Bentuk apakah ini?", symbol: "□", right: "Persegi", wrong: ["Segitiga", "Lingkaran"] },
-    { prompt: "Bentuk apakah ini?", symbol: "△", right: "Segitiga", wrong: ["Persegi", "Lingkaran"] },
-    { prompt: "Bentuk apakah ini?", symbol: "○", right: "Lingkaran", wrong: ["Persegi panjang", "Segitiga"] },
-    { prompt: "Bentuk apakah ini?", symbol: "▭", right: "Persegi panjang", wrong: ["Lingkaran", "Segitiga"] },
-    { prompt: "Bentuk mana yang tidak punya sudut?", right: "Lingkaran", wrong: ["Persegi", "Segitiga"] },
-    { prompt: "Bentuk mana yang punya 3 sisi?", right: "Segitiga", wrong: ["Persegi", "Lingkaran"] },
-    { prompt: "Bentuk mana yang punya 4 sisi sama panjang?", right: "Persegi", wrong: ["Persegi panjang", "Segitiga"] },
-    { prompt: "Bentuk jam dinding biasanya adalah…", right: "Lingkaran", wrong: ["Segitiga", "Persegi panjang"] },
-  ],
-  [
-    { prompt: "Berapa sisi persegi?", symbol: "□", right: "4", wrong: ["3", "5"] },
-    { prompt: "Berapa sudut persegi panjang?", symbol: "▭", right: "4", wrong: ["2", "3"] },
-    { prompt: "Sisi persegi panjangnya…", right: "Sama panjang semua", wrong: ["Tidak ada yang sama", "Hanya satu yang sama"] },
-    { prompt: "Sisi persegi panjang yang berhadapan…", right: "Sama panjang", wrong: ["Selalu berbeda", "Tidak ada"] },
-    { prompt: "Papan tulis berbentuk…", right: "Persegi panjang", wrong: ["Lingkaran", "Segitiga"] },
-    { prompt: "Ubin lantai berbentuk…", right: "Persegi", wrong: ["Lingkaran", "Segitiga"] },
-    { prompt: "Benda mana yang berbentuk persegi panjang?", right: "Pintu", wrong: ["Koin", "Rambu segitiga"] },
-    { prompt: "Bentuk apakah ini?", symbol: "▭", right: "Persegi panjang", wrong: ["Persegi", "Lingkaran"] },
-  ],
-  [
-    { prompt: "Berapa sisi segitiga?", symbol: "△", right: "3", wrong: ["4", "2"] },
-    { prompt: "Berapa sudut segitiga?", symbol: "△", right: "3", wrong: ["4", "0"] },
-    { prompt: "Benda mana yang berbentuk segitiga?", right: "Potongan semangka", wrong: ["Koin", "Buku"] },
-    { prompt: "Atap rumah sering berbentuk…", right: "Segitiga", wrong: ["Lingkaran", "Persegi panjang"] },
-    { prompt: "Bentuk apakah ini?", symbol: "▲", right: "Segitiga", wrong: ["Persegi", "Lingkaran"] },
-    { prompt: "Bentuk dengan sisi paling sedikit adalah…", right: "Segitiga", wrong: ["Persegi", "Persegi panjang"] },
-    { prompt: "Rambu peringatan biasanya berbentuk…", right: "Segitiga", wrong: ["Persegi panjang", "Lingkaran"] },
-    { prompt: "Sisi segitiga berupa garis…", right: "Lurus", wrong: ["Melengkung", "Tidak ada"] },
-  ],
-  [
-    { prompt: "Berapa sudut lingkaran?", symbol: "○", right: "0", wrong: ["1", "4"] },
-    { prompt: "Berapa sisi lurus lingkaran?", symbol: "○", right: "0", wrong: ["2", "3"] },
-    { prompt: "Benda mana yang berbentuk lingkaran?", right: "Roda sepeda", wrong: ["Buku", "Penggaris"] },
-    { prompt: "Garis tepi lingkaran berbentuk…", right: "Melengkung", wrong: ["Lurus", "Bergerigi"] },
-    { prompt: "Bentuk apakah ini?", symbol: "●", right: "Lingkaran", wrong: ["Persegi", "Segitiga"] },
-    { prompt: "Koin uang logam berbentuk…", right: "Lingkaran", wrong: ["Persegi", "Segitiga"] },
-    { prompt: "Bentuk yang bisa menggelinding adalah…", right: "Lingkaran", wrong: ["Segitiga", "Persegi"] },
-    { prompt: "Piring makan biasanya berbentuk…", right: "Lingkaran", wrong: ["Segitiga", "Persegi panjang"] },
-  ],
-  [
-    { prompt: "Bendera Indonesia berbentuk…", right: "Persegi panjang", wrong: ["Lingkaran", "Segitiga"] },
-    { prompt: "Bentuk mana yang punya sudut paling banyak?", right: "Persegi", wrong: ["Segitiga", "Lingkaran"] },
-    { prompt: "Pizza utuh berbentuk…", right: "Lingkaran", wrong: ["Persegi", "Segitiga"] },
-    { prompt: "Layar televisi berbentuk…", right: "Persegi panjang", wrong: ["Segitiga", "Lingkaran"] },
-    { prompt: "Bentuk mana yang semua sisinya lurus dan berjumlah 3?", right: "Segitiga", wrong: ["Persegi", "Lingkaran"] },
-    { prompt: "Papan catur berbentuk…", right: "Persegi", wrong: ["Lingkaran", "Segitiga"] },
-    { prompt: "Bentuk mana yang tidak punya sisi lurus?", right: "Lingkaran", wrong: ["Persegi panjang", "Segitiga"] },
-    { prompt: "Jendela kastil sering berbentuk…", right: "Persegi panjang", wrong: ["Segitiga", "Lingkaran"] },
-  ],
-];
-
-const islandShape = [
-  { name: "persegi", count: 4, ask: "sudut" },
-  { name: "persegi panjang", count: 4, ask: "sisi" },
-  { name: "segitiga", count: 3, ask: "sudut" },
-  { name: "segitiga", count: 3, ask: "sisi" },
-  { name: "persegi", count: 4, ask: "sisi" },
-];
-
-/** Urutan pilihan tetap per level agar soal konsisten setelah dimuat ulang. */
-function arrange(right: string, wrong: string[], seed: number): string[] {
-  const all = [right, ...wrong];
-  const r = seed % all.length;
-  return [...all.slice(r), ...all.slice(0, r)];
-}
+export type { Question, ShapeKind, Visual } from "./quiz";
 
 export function getIsland(level: number) {
   return islands[Math.floor((level - 1) / LEVELS_PER_ISLAND)] ?? islands[0]!;
 }
+export const islandIndexOf = (level: number) => Math.min(islands.length - 1, Math.floor((level - 1) / LEVELS_PER_ISLAND));
 
-export function getLevelQuestions(level: number): Question[] {
-  const islandIndex = Math.floor((level - 1) / LEVELS_PER_ISLAND);
-  const j = (level - 1) % LEVELS_PER_ISLAND;
-  const bank = banks[islandIndex] ?? banks[0]!;
-  const picked: Question[] = [];
-  for (let q = 0; q < QUESTIONS_PER_LEVEL - 1; q++) {
-    const item = bank[(j + q * 2) % bank.length]!;
-    const options = arrange(item.right, item.wrong, level + q);
-    picked.push({ prompt: item.prompt, ...(item.symbol ? { symbol: item.symbol } : {}), options, answer: options.indexOf(item.right) });
-  }
-  // Soal hitung khusus level: jumlah benda berbeda di tiap level.
-  const n = j + 2;
-  let prompt: string;
-  let right: number;
-  if (islandIndex === 3) {
-    prompt = `Ada ${n} sepeda. Setiap sepeda punya 2 roda lingkaran. Berapa jumlah rodanya?`;
-    right = n * 2;
-  } else {
-    const s = islandShape[islandIndex]!;
-    prompt = `Ada ${n} ${s.name}. Berapa jumlah semua ${s.ask}nya?`;
-    right = n * s.count;
-  }
-  const options = arrange(String(right), [String(right + 1), String(right - 1)], level);
-  picked.push({ prompt, options, answer: options.indexOf(String(right)) });
-  return picked;
-}
+/** Lima soal per level: identifikasi, klasifikasi, ciri-ciri, sisi-sudut, kehidupan sehari-hari. */
+export const getLevelQuestions = (level: number) => buildQuestions(level);
 
 export type HistoryEntry = { level: number; correct: number; total: number; stars: number; date: string };
 export type Progress = {
@@ -134,6 +43,9 @@ export type Progress = {
   currentLevel: number;
   completed: number[];
   bestStars: Record<string, number>;
+  bestCorrect: Record<string, number>;
+  explored: number[];
+  muted: boolean;
   stars: number;
   diamonds: number;
   xp: number;
@@ -146,6 +58,9 @@ export const newProgress = (): Progress => ({
   currentLevel: 1,
   completed: [],
   bestStars: {},
+  bestCorrect: {},
+  explored: [],
+  muted: false,
   stars: 0,
   diamonds: 0,
   xp: 0,
@@ -183,12 +98,15 @@ export function applyResult(p: Progress, level: number, correct: number, total: 
   const stars = starsFor(correct, total);
   const prevBest = p.bestStars[String(level)] ?? 0;
   const passed = stars > 0;
+  const prevCorrect = p.bestCorrect[String(level)] ?? 0;
   const firstPerfect = stars === 3 && prevBest < 3;
   const next: Progress = {
     ...p,
     stars: p.stars + Math.max(0, stars - prevBest),
     diamonds: p.diamonds + (firstPerfect ? 1 : 0),
-    xp: p.xp + (passed ? correct * 10 : 0),
+    // XP hanya untuk peningkatan skor terbaik, jadi mengulang tidak menggandakan hadiah.
+    xp: p.xp + (passed ? Math.max(0, correct - prevCorrect) * 10 : 0),
+    bestCorrect: passed ? { ...p.bestCorrect, [String(level)]: Math.max(prevCorrect, correct) } : p.bestCorrect,
     bestStars: { ...p.bestStars, [String(level)]: Math.max(prevBest, stars) },
     completed: passed && !p.completed.includes(level) ? [...p.completed, level].sort((a, b) => a - b) : p.completed,
     history: [...p.history, { level, correct, total, stars, date }].slice(-100),

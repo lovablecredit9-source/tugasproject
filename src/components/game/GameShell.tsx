@@ -129,10 +129,9 @@ function ProfileSetup() {
   );
 }
 function Shell({ children }: { children: ReactNode }) {
-  const { progress } = useProgress();
+  const { progress, setMuted } = useProgress();
   const displayName = progress.name || "Petualang Baru";
   const [settings, setSettings] = useState(false);
-  const [sound, setSound] = useState(true);
   const [motion, setMotion] = useState(true);
   const [message, setMessage] = useState<{ title: string; body: string } | null>(null);
   const path = useLocation().pathname;
@@ -224,11 +223,8 @@ function Shell({ children }: { children: ReactNode }) {
                 <Volume2 />
                 Suara permainan
               </span>
-              <Switch checked={sound} onCheckedChange={setSound} aria-label="Suara permainan" />
+              <Switch checked={!progress.muted} onCheckedChange={(on) => setMuted(!on)} aria-label="Suara permainan" />
             </label>
-            <p className="text-sm text-muted-foreground">
-              Suara akan digunakan saat permainan lengkap tersedia.
-            </p>
             <label className="setting-row">
               <span>
                 <Sparkles />
