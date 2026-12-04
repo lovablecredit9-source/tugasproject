@@ -4,8 +4,12 @@ import { Button } from "@/components/ui/button";
 import portrait from "@/assets/backgrounds/home-portrait.webp.asset.json";
 import landscape from "@/assets/backgrounds/home-landscape.webp.asset.json";
 import { MissionCard } from "./GameShell";
+import { nextPlayableLevel } from "@/lib/game/data";
+import { useProgress } from "@/lib/game/progress";
 
 export function HomeScreen() {
+  const { progress } = useProgress();
+  const target = String(nextPlayableLevel(progress));
   return (
     <section className="home-screen uploaded-home">
       <div className="home-world">
@@ -21,7 +25,7 @@ export function HomeScreen() {
         <h1>PETUALANGAN<br />BANGUN DATAR</h1>
         <p>Jelajahi Dunia, Temukan Bentuknya!</p>
         <Button asChild className="start-button">
-          <Link to="/peta">
+          <Link to="/main/$level" params={{ level: target }}>
             <Play fill="currentColor" />
             MULAI PETUALANGAN
             <ChevronRight />

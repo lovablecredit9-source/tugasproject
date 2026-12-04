@@ -14,6 +14,7 @@ import { Route as MateriRouteImport } from './routes/materi'
 import { Route as PetaRouteImport } from './routes/peta'
 import { Route as PrestasiRouteImport } from './routes/prestasi'
 import { Route as ProfilRouteImport } from './routes/profil'
+import { Route as MainLevelRouteImport } from './routes/main.$level'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +41,11 @@ const ProfilRoute = ProfilRouteImport.update({
   path: '/profil',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MainLevelRoute = MainLevelRouteImport.update({
+  id: '/main/$level',
+  path: '/main/$level',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +53,7 @@ export interface FileRoutesByFullPath {
   '/peta': typeof PetaRoute
   '/prestasi': typeof PrestasiRoute
   '/profil': typeof ProfilRoute
+  '/main/$level': typeof MainLevelRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +61,7 @@ export interface FileRoutesByTo {
   '/peta': typeof PetaRoute
   '/prestasi': typeof PrestasiRoute
   '/profil': typeof ProfilRoute
+  '/main/$level': typeof MainLevelRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +70,22 @@ export interface FileRoutesById {
   '/peta': typeof PetaRoute
   '/prestasi': typeof PrestasiRoute
   '/profil': typeof ProfilRoute
+  '/main/$level': typeof MainLevelRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/materi' | '/peta' | '/prestasi' | '/profil'
+  fullPaths:
+    '/' | '/materi' | '/peta' | '/prestasi' | '/profil' | '/main/$level'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/materi' | '/peta' | '/prestasi' | '/profil'
-  id: '__root__' | '/' | '/materi' | '/peta' | '/prestasi' | '/profil'
+  to: '/' | '/materi' | '/peta' | '/prestasi' | '/profil' | '/main/$level'
+  id:
+    | '__root__'
+    | '/'
+    | '/materi'
+    | '/peta'
+    | '/prestasi'
+    | '/profil'
+    | '/main/$level'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -77,6 +94,7 @@ export interface RootRouteChildren {
   PetaRoute: typeof PetaRoute
   PrestasiRoute: typeof PrestasiRoute
   ProfilRoute: typeof ProfilRoute
+  MainLevelRoute: typeof MainLevelRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +134,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfilRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/main/$level': {
+      id: '/main/$level'
+      path: '/main/$level'
+      fullPath: '/main/$level'
+      preLoaderRoute: typeof MainLevelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -125,6 +150,7 @@ const rootRouteChildren: RootRouteChildren = {
   PetaRoute: PetaRoute,
   PrestasiRoute: PrestasiRoute,
   ProfilRoute: ProfilRoute,
+  MainLevelRoute: MainLevelRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

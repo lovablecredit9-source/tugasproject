@@ -1,8 +1,9 @@
 import type { CSSProperties } from "react";
-import { Link } from "@tanstack/react-router";
-import { ArrowLeft, LockKeyhole, Star, Gem, ChevronRight } from "lucide-react";
+import { Link, useNavigate } from "@tanstack/react-router";
+import { ArrowLeft, LockKeyhole, Star, Gem, ChevronRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { islands, isLevelUnlocked } from "@/lib/game/data";
+import { islands, isLevelUnlocked, TOTAL_LEVELS } from "@/lib/game/data";
+import { useProgress } from "@/lib/game/progress";
 import { ProgressBar, useGame } from "./GameShell";
 import portrait from "@/assets/backgrounds/map-portrait.png.asset.json";
 import landscape from "@/assets/backgrounds/map-landscape.png.asset.json";
@@ -10,13 +11,13 @@ import { islandLayouts, mapCanvas, mapPaths } from "./mapLayout";
 
 export function MapScreen() {
   const { notice } = useGame();
+  const { progress } = useProgress();
+  const navigate = useNavigate();
   const openLevel = (level: number) =>
-    notice(
-      isLevelUnlocked(level) ? "Level 1 — Mengenal Bentuk" : "Level terkunci",
-      isLevelUnlocked(level)
-        ? "Siap mengenal persegi, persegi panjang, segitiga, dan lingkaran? Tahap ini menyiapkan petualangan; latihan lengkap akan hadir berikutnya. Kamu bisa belajar dulu di menu Materi."
-        : `Selesaikan level sebelumnya untuk membuka Level ${level}.`,
-    );
+    isLevelUnlocked(progress, level)
+      ? void navigate({ to: "/main/$level", params: { level: String(level) } })
+      : notice("Level terkunci", `Selesaikan Level ${level - 1} untuk membuka Level ${level}.`);
+  const done = progress.completed.length;
   return (
     <section className="map-screen uploaded-map">
       <picture className="map-scenery" aria-hidden="true">
@@ -76,16 +77,17 @@ export function MapScreen() {
               </h2>
               {layout.spots.map(([x, y], j) => {
                 const level = island.first + j;
-                const open = isLevelUnlocked(level);
+                const open = isLevelUnlocked(progress, level);
+                const finished = progress.completed.includes(level);
                 return (
                   <Button
                     key={level}
-                    className={`level-badge ${open ? "unlocked" : "locked"}`}
+                    className={`level-badge ${finished ? "unlocked done" : open ? "unlocked" : "locked"}`}
                     style={{ left: `${x}%`, top: `${y}%` }}
-                    aria-label={`Level ${level}${open ? " — mulai" : " terkunci"}`}
+                    aria-label={`Level ${level}${finished ? " — selesai" : open ? " — mulai" : " terkunci"}`}
                     onClick={() => openLevel(level)}
                   >
-                    {open ? <Star fill="currentColor" /> : <LockKeyhole />}
+                    {finished ? <Check /> : open ? <Star fill="currentColor" /> : <LockKeyhole />}
                     <span>{level}</span>
                   </Button>
                 );
@@ -116,16 +118,18 @@ export function MapScreen() {
         onClick={() =>
           notice(
             "Koleksi Bentuk",
-            "Kemajuan contoh: 8 dari 24 bentuk. Kenali bentuk sehari-hari di menu Materi.",
+            `Setiap level yang selesai menambah satu kartu bentuk. Koleksimu: ${done} dari ${TOTAL_LEVELS}.`,
           )
         }
       >
         <Gem />
         <span>
           <strong>KOLEKSI BENTUK</strong>
-          <ProgressBar value={8} total={24} label="Koleksi bentuk" />
+          <ProgressBar value={done} total={TOTAL_LEVELS} label="Koleksi bentuk" />
         </span>
-        <b>8/24</b>
+        <b>
+          {done}/{TOTAL_LEVELS}
+        </b>
         <ChevronRight />
       </Button>
     </section>

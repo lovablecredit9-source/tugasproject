@@ -1360,3 +1360,74 @@ button:active {
   .island-name { font-size: 20px; }
   .uploaded-map .level-badge { width: 46px; }
 }
+
+/* Beranda: gambar memenuhi area layar tanpa ruang kosong di bawah. */
+.uploaded-home {
+  position: relative;
+  min-height: calc(100dvh - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow: hidden;
+  border-radius: 22px;
+}
+.uploaded-home .home-world {
+  position: absolute;
+  inset: 0;
+}
+.uploaded-home .home-world picture,
+.uploaded-home .home-world img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 70%;
+}
+.uploaded-home .mission-position { z-index: 2; top: 8px; right: 8px; }
+.uploaded-home .home-title { z-index: 2; }
+
+.level-badge.done { background: var(--green); color: var(--card); }
+
+.profile-setup { text-align: center; }
+.setup-avatar { width: 96px; height: 96px; object-fit: contain; margin: 0 auto; }
+.setup-form { display: grid; gap: 10px; text-align: left; font-weight: 800; color: var(--navy); }
+.setup-form input { height: 48px; font-size: 16px; }
+
+.play-screen { max-width: 720px; margin: 0 auto; padding: 8px 12px 24px; }
+.play-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.play-top h1 { margin: 0; font-size: 26px; font-weight: 1000; color: var(--navy); }
+.play-top .adventure-eyebrow { margin: 0; }
+.play-card {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 8px 0 color-mix(in oklab, var(--navy) 25%, transparent);
+  display: grid;
+  gap: 14px;
+}
+.play-center { text-align: center; justify-items: center; }
+.play-center h1, .play-center h2 { margin: 0; font-weight: 1000; color: var(--navy); }
+.play-big-icon { width: 56px; height: 56px; color: var(--muted-foreground); }
+.play-instruction { margin: 0; font-weight: 800; color: var(--navy); }
+.play-symbol { font-size: 88px; line-height: 1; text-align: center; color: var(--primary); }
+.play-question { margin: 0; font-size: 22px; font-weight: 1000; text-align: center; color: var(--navy); }
+.play-options { display: grid; gap: 10px; }
+.play-option { min-height: 54px; font-size: 18px; font-weight: 900; white-space: normal; justify-content: center; gap: 8px; }
+.play-option.right { background: var(--green); color: var(--card); }
+.play-option.wrong { background: var(--destructive); color: var(--card); }
+.play-option:disabled { opacity: 0.55; }
+.play-option.right:disabled, .play-option.wrong:disabled { opacity: 1; }
+.play-feedback { display: grid; gap: 10px; text-align: center; font-weight: 900; color: var(--navy); }
+.play-feedback p { margin: 0; }
+.result-stars { display: flex; gap: 8px; }
+.result-stars svg { width: 52px; height: 52px; color: var(--muted); }
+.result-stars svg.on { color: var(--gold); }
+.rewards { display: flex; gap: 16px; justify-content: center; font-weight: 1000; color: var(--navy); }
+.rewards span { display: inline-flex; align-items: center; gap: 4px; }
+.play-actions { display: grid; gap: 10px; width: 100%; max-width: 360px; }
+@media (min-width: 900px) {
+  .uploaded-home { min-height: calc(100dvh - 170px); }
+  .uploaded-home .home-world img { object-position: center center; }
+  .play-options { grid-template-columns: repeat(3, 1fr); }
+  .play-screen { padding-top: 20px; }
+}
+.play-options .play-option.right { background: var(--green); color: var(--card); }
+.play-options .play-option.wrong { background: var(--destructive); color: var(--card); }
+.profile-setup > button[type="button"]:not(.start-button) { display: none; }

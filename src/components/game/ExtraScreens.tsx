@@ -3,7 +3,8 @@ import { Trophy, Star, LockKeyhole, Download, Smartphone, BookOpen, ArrowLeft } 
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import avatar from "@/assets/characters/avatar.webp.asset.json";
-import { shapes, player } from "@/lib/game/data";
+import { shapes, playerLevel, TOTAL_LEVELS } from "@/lib/game/data";
+import { useProgress } from "@/lib/game/progress";
 import { useGame } from "./GameShell";
 interface InstallPrompt extends Event {
   prompt: () => Promise<void>;
@@ -72,6 +73,15 @@ export function DownloadCenter() {
 }
 export function ExtraScreen({ kind }: { kind: "prestasi" | "materi" | "profil" }) {
   const { notice } = useGame();
+  const { progress, reset } = useProgress();
+  const name = progress.name || "Petualang Baru";
+  const perfect = Object.values(progress.bestStars).filter((s) => s === 3).length;
+  const badges = [
+    { name: "Penjelajah Pertama", got: progress.completed.length >= 1, text: "Selesaikan Level 1.", show: `${Math.min(1, progress.completed.length)}/1 level` },
+    { name: "Ahli Bentuk", got: progress.completed.length >= 6, text: "Selesaikan semua level Pulau Bentuk.", show: `${Math.min(6, progress.completed.length)}/6 level` },
+    { name: "Bintang Sempurna", got: perfect >= 3, text: "Raih 3 bintang di 3 level.", show: `${Math.min(3, perfect)}/3 level sempurna` },
+    { name: "Penakluk Kastil", got: progress.completed.length >= TOTAL_LEVELS, text: "Selesaikan ke-30 level.", show: `${progress.completed.length}/${TOTAL_LEVELS} level` },
+  ];
   return (
     <section className="extra-screen">
       <Button asChild variant="secondary" size="icon" aria-label="Kembali ke Beranda">
@@ -92,20 +102,16 @@ export function ExtraScreen({ kind }: { kind: "prestasi" | "materi" | "profil" }
           <p>Setiap langkah kecil adalah pencapaian besar!</p>
           <div className="achievement-summary">
             <Trophy />
-            <strong>120</strong>
-            <span>Bintang petualangan</span>
+            <strong>{progress.stars}</strong>
+            <span>Bintang · {progress.diamonds} diamond · {progress.completed.length}/{TOTAL_LEVELS} level</span>
           </div>
           <div className="shape-grid">
-            {["Penjelajah Pertama", "Ahli Bentuk", "Bintang Sempurna"].map((name, i) => (
-              <article className="shape-card" key={name}>
-                {i === 0 ? <Star /> : <LockKeyhole />}
-                <h2>{name}</h2>
-                <p>
-                  {i === 0
-                    ? "Mulai perjalananmu di Pulau Bentuk."
-                    : "Selesaikan petualangan untuk meraih lencana ini."}
-                </p>
-                <small>{i === 0 ? "Kemajuan contoh" : "Belum diraih"}</small>
+            {badges.map((b) => (
+              <article className="shape-card" key={b.name}>
+                {b.got ? <Star /> : <LockKeyhole />}
+                <h2>{b.name}</h2>
+                <p>{b.text}</p>
+                <small>{b.got ? "Sudah diraih!" : b.show}</small>
               </article>
             ))}
           </div>
@@ -136,11 +142,21 @@ export function ExtraScreen({ kind }: { kind: "prestasi" | "materi" | "profil" }
       ) : (
         <>
           <div className="profile-intro">
-            <img src={avatar.url} alt="Avatar Rizki" />
-            <h2>{player.name}</h2>
-            <p>Siswa · Level {player.level}</p>
-            <span>120 bintang · 45 diamond</span>
-            <small>Profil dan kemajuan contoh</small>
+            <img src={avatar.url} alt={`Avatar ${name}`} />
+            <h2>{name}</h2>
+            <p>Petualang · Level {playerLevel(progress)} · {progress.xp} XP</p>
+            <span>
+              {progress.stars} bintang · {progress.diamonds} diamond · {progress.completed.length}/{TOTAL_LEVELS} level
+            </span>
+            <small>Progres tersimpan di perangkat ini.</small>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                if (window.confirm("Hapus profil dan mulai dari awal?")) reset();
+              }}
+            >
+              Mulai ulang profil
+            </Button>
           </div>
           <DownloadCenter />
         </>

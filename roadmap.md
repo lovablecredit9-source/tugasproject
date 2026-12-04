@@ -12,3 +12,5 @@
 - [x] APK debug nyata dibangun dengan JDK 21/SDK 36/Gradle; memakai snapshot lokal mandiri, bukan keluaran web production.
 - [x] Identitas, tanda tangan, integritas ZIP, lima halaman, sepuluh aset resmi, dan navigasi paket diverifikasi; APK disediakan sebagai unduhan.
 - [ ] Uji pemasangan dan pembukaan native — emulator tanpa akselerasi belum menyelesaikan boot; perlu HP atau emulator siap.
+
+- [x] Audit: profil pertama, saldo 0, 30 level bisa dimainkan, progres tersimpan, Beranda penuh

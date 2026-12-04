@@ -31,7 +31,7 @@ use the editor.
 
 ## Application architecture
 - Keep TanStack file routes and the root GameShell; this preserves framework navigation and shared player/settings state.
-- Keep demo game rules in src/lib/game/data.ts and test concrete values; gameplay expansion must not silently change initial access.
+- Keep game rules and level content in src/lib/game/data.ts (tested); player progress persists only via src/lib/game/progress.tsx (single localStorage key) so screens never diverge.
 - Use official asset pointers for all game illustrations; Android packaging materializes them after building for local access.
 - Offline registration belongs only in src/lib/pwa.ts with preview guards; generate the service worker through vite-plugin-pwa.
 - Prerender public content pages and flatten dist/client only for Android packaging; never replace the hosted SSR build.

@@ -20,7 +20,9 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
 import avatar from "@/assets/characters/avatar.webp.asset.json";
-import { player } from "@/lib/game/data";
+import { MISSION_TARGET, missionToday, playerLevel, xpInLevel, XP_PER_PLAYER_LEVEL } from "@/lib/game/data";
+import { ProgressProvider, useProgress } from "@/lib/game/progress";
+import { Input } from "@/components/ui/input";
 import { setupOffline } from "@/lib/pwa";
 const GameContext = createContext({ notice: (_title: string, _body: string) => {} });
 export const useGame = () => useContext(GameContext);
@@ -42,9 +44,7 @@ export function ProgressBar({
       aria-valuemin={0}
       aria-valuemax={total}
     >
-      <span
-        className={value === 8 ? "collection-fill" : value === 1 ? "mission-fill" : "xp-fill"}
-      />
+      <span style={{ width: `${total > 0 ? Math.min(100, (value / total) * 100) : 0}%` }} />
     </div>
   );
 }
@@ -59,6 +59,8 @@ export function SkyClouds() {
 }
 export function MissionCard() {
   const { notice } = useGame();
+  const { progress } = useProgress();
+  const done = missionToday(progress);
   return (
     <Button
       variant="ghost"
@@ -66,7 +68,7 @@ export function MissionCard() {
       onClick={() =>
         notice(
           "Misi Hari Ini",
-          "Selesaikan 3 level dengan nilai sempurna. Kemajuan contoh: 1 dari 3 level.",
+          `Selesaikan ${MISSION_TARGET} level dengan nilai sempurna (3 bintang) hari ini. Kemajuanmu: ${done} dari ${MISSION_TARGET} level.`,
         )
       }
     >
@@ -75,8 +77,10 @@ export function MissionCard() {
         <strong>Misi Hari Ini</strong>
         <small>Selesaikan 3 level dengan nilai sempurna.</small>
         <span className="mission-progress">
-          <ProgressBar value={1} total={3} label="Kemajuan misi" />
-          <b>1/3</b>
+          <ProgressBar value={done} total={MISSION_TARGET} label="Kemajuan misi" />
+          <b>
+            {done}/{MISSION_TARGET}
+          </b>
         </span>
       </span>
       <ChevronRight />
@@ -91,6 +95,42 @@ const menus = [
   { to: "/profil", label: "Profil", icon: UserRound },
 ] as const;
 export function GameShell({ children }: { children: ReactNode }) {
+  return (
+    <ProgressProvider>
+      <Shell>{children}</Shell>
+    </ProgressProvider>
+  );
+}
+function ProfileSetup() {
+  const { progress, ready, createProfile } = useProgress();
+  const [name, setName] = useState("");
+  const open = ready && !progress.name;
+  return (
+    <Dialog open={open}>
+      <DialogContent className="game-dialog profile-setup" onInteractOutside={(e) => e.preventDefault()} onEscapeKeyDown={(e) => e.preventDefault()}>
+        <img src={avatar.url} alt="Avatar segitiga kuning" className="setup-avatar" />
+        <DialogTitle>Halo, Petualang Baru!</DialogTitle>
+        <DialogDescription>Tulis nama panggilanmu untuk memulai petualangan.</DialogDescription>
+        <form
+          className="setup-form"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (name.trim()) createProfile(name);
+          }}
+        >
+          <label htmlFor="player-name">Nama panggilan</label>
+          <Input id="player-name" value={name} maxLength={20} autoFocus placeholder="Contoh: nama panggilanmu" onChange={(e) => setName(e.target.value)} />
+          <Button type="submit" className="start-button" disabled={!name.trim()}>
+            MULAI BERMAIN
+          </Button>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+function Shell({ children }: { children: ReactNode }) {
+  const { progress } = useProgress();
+  const displayName = progress.name || "Petualang Baru";
   const [settings, setSettings] = useState(false);
   const [sound, setSound] = useState(true);
   const [motion, setMotion] = useState(true);
@@ -103,19 +143,19 @@ export function GameShell({ children }: { children: ReactNode }) {
     <GameContext.Provider value={{ notice: (title, body) => setMessage({ title, body }) }}>
       <div className={`game-app ${motion ? "" : "motion-off"}`}>
         <header className="game-header">
-          <Link to="/profil" className="player-card" aria-label="Profil Rizki">
-            <img src={avatar.url} alt="Avatar Rizki" />
+          <Link to="/profil" className="player-card" aria-label={`Profil ${displayName}`}>
+            <img src={avatar.url} alt={`Avatar ${displayName}`} />
             <span>
-              <small>Siswa</small>
-              <strong>{player.name}</strong>
-              <ProgressBar value={68} total={100} label="Pengalaman pemain" />
-              <small>Level {player.level}</small>
+              <small>Petualang</small>
+              <strong>{displayName}</strong>
+              <ProgressBar value={xpInLevel(progress)} total={XP_PER_PLAYER_LEVEL} label="Pengalaman pemain" />
+              <small>Level {playerLevel(progress)}</small>
             </span>
           </Link>
           <div className="currency-group">
             <div className="currency">
               <Star className="star-icon" fill="currentColor" />
-              <b>120</b>
+              <b>{progress.stars}</b>
               <Button
                 size="icon"
                 title="Informasi bintang"
@@ -123,7 +163,7 @@ export function GameShell({ children }: { children: ReactNode }) {
                 onClick={() =>
                   setMessage({
                     title: "Bintang Petualangan",
-                    body: "Kumpulkan bintang melalui hasil belajar. Saldo contoh: 120 bintang; tidak ada pembelian.",
+                    body: "Dapatkan 1–3 bintang setiap menyelesaikan level di Peta. Bintang tidak bisa dibeli.",
                   })
                 }
               >
@@ -132,7 +172,7 @@ export function GameShell({ children }: { children: ReactNode }) {
             </div>
             <div className="currency">
               <Gem className="gem-icon" />
-              <b>45</b>
+              <b>{progress.diamonds}</b>
               <Button
                 size="icon"
                 title="Informasi diamond"
@@ -140,7 +180,7 @@ export function GameShell({ children }: { children: ReactNode }) {
                 onClick={() =>
                   setMessage({
                     title: "Diamond",
-                    body: "Hadiah petualanganmu. Saldo contoh: 45 diamond; tidak ada pembelian.",
+                    body: "Dapatkan 1 diamond saat pertama kali meraih 3 bintang di sebuah level. Diamond tidak bisa dibeli.",
                   })
                 }
               >
@@ -174,6 +214,7 @@ export function GameShell({ children }: { children: ReactNode }) {
             </Button>
           ))}
         </nav>
+        <ProfileSetup />
         <Dialog open={settings} onOpenChange={setSettings}>
           <DialogContent className="game-dialog">
             <DialogTitle>Pengaturan</DialogTitle>
