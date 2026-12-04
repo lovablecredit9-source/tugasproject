@@ -60,11 +60,12 @@ private val body = TextStyle(fontFamily = Nunito, fontWeight = FontWeight.Bold, 
 fun StarRow(n: Int, size: Dp = 34.dp) {
     val anim = rememberInfiniteTransition(label = "stars")
     val pulse by anim.animateFloat(1f, 1.08f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "pulse")
+    val motion = LocalStore.current.progress.motion
     Row(Modifier.semantics { contentDescription = "$n dari 3 bintang" }, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         for (k in 1..3) Icon(
             Icons.Filled.Star, null,
             tint = if (k <= n) Pbd.Gold else Color(0xFFC9D3E3),
-            modifier = Modifier.size(size).graphicsLayer { if (k <= n) { scaleX = pulse; scaleY = pulse } },
+            modifier = Modifier.size(size).graphicsLayer { if (k <= n && motion) { scaleX = pulse; scaleY = pulse } },
         )
     }
 }
