@@ -12,7 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import { GameShell } from "@/components/game/GameShell";
 import { Button } from "@/components/ui/button";
-import icon from "@/assets/icons/icon-192.png.asset.json";
+import icon from "@/assets/icons/apple-touch-icon.png.asset.json";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 

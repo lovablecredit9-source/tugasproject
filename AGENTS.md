@@ -46,3 +46,4 @@ use the editor.
 - The installable Android app is the native Kotlin/Compose project in android-native/ (no WebView); the user rejected wrapper APKs, so never ship the Capacitor android/ build as the app.
 - Native game rules in android-native/.../game/ are direct ports of src/lib/game; when a rule, level or quiz changes on the web, change both and update RulesTest parity values so the two versions never diverge.
 - Native release signing reads android-native/keystore.properties (git-ignored); never commit the keystore or its passwords.
+- Brand art comes only from the user's two uploads: the transparent wordmark (Beranda title, web and native) and the square app icon (favicon, PWA, Android launcher/adaptive/splash); regenerate sizes from those sources, never redraw or combine them.

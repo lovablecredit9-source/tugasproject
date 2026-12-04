@@ -622,7 +622,6 @@ button:active {
   padding: calc(12px + env(safe-area-inset-top)) 14px 6px;
 }
 .soft-edges,
-.game-logo,
 .island img {
   -webkit-mask-image:
     linear-gradient(
@@ -765,17 +764,6 @@ button:active {
   margin: 2px auto 0;
   width: 100%;
   max-width: 560px;
-}
-.game-logo {
-  display: block;
-  width: min(94%, 520px);
-  aspect-ratio: 744 / 458;
-  height: auto;
-  margin: 0 auto;
-  object-fit: contain;
-  --fade-x: 9%;
-  --fade-top: 4%;
-  --fade-bottom: 5%;
 }
 .start-button {
   position: relative;
@@ -1743,3 +1731,18 @@ button:active {
   .home-screen.uploaded-home .home-title { top: 112px; }
 }
 .setup-avatar { border-radius: 50%; background: var(--card); }
+
+/* Logo tulisan resmi di Beranda (gambar unggahan, transparan, tidak diregangkan) */
+.home-screen.uploaded-home h1.home-logo-title { margin: 0 auto; line-height: 0; text-shadow: none; }
+.home-title-logo {
+  display: block;
+  width: min(92vw, 400px);
+  height: auto;
+  aspect-ratio: 1200 / 586;
+  margin: 0 auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.18));
+}
+@media (min-width: 900px) and (orientation: landscape) {
+  .home-title-logo { width: clamp(380px, 34vw, 500px); }
+}

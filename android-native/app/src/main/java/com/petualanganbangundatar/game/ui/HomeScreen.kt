@@ -72,7 +72,12 @@ fun HomeScreen(onStart: (Int) -> Unit, onBoard: () -> Unit) {
         ) {
             MissionCard()
             Spacer(Modifier.height(18.dp))
-            OutlinedTitle("PETUALANGAN\nBANGUN DATAR", size = 35.sp)
+            Image(
+                painterResource(R.drawable.title_logo),
+                contentDescription = "PETUALANGAN BANGUN DATAR",
+                modifier = Modifier.fillMaxWidth(0.92f).widthIn(max = 420.dp).aspectRatio(720f / 352f).testTag("title-logo"),
+                contentScale = ContentScale.Fit,
+            )
             Spacer(Modifier.height(10.dp))
             Pill("Jelajahi Dunia, Temukan Bentuknya!", size = 15.sp)
             Spacer(Modifier.height(18.dp))

@@ -3,6 +3,7 @@ import { Play, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import portrait from "@/assets/backgrounds/home-portrait.webp.asset.json";
 import landscape from "@/assets/backgrounds/home-landscape.webp.asset.json";
+import titleLogo from "@/assets/logo/petualangan-bangun-datar-logo.webp.asset.json";
 import { MissionCard } from "./GameShell";
 import { nextPlayableLevel } from "@/lib/game/data";
 import { useProgress } from "@/lib/game/progress";
@@ -23,7 +24,9 @@ export function HomeScreen() {
         <MissionCard />
       </div>
       <div className="home-title">
-        <h1>PETUALANGAN<br />BANGUN DATAR</h1>
+        <h1 className="home-logo-title">
+          <img src={titleLogo.url} alt="PETUALANGAN BANGUN DATAR" className="home-title-logo" width={1200} height={586} fetchPriority="high" draggable={false} />
+        </h1>
         <p>Jelajahi Dunia, Temukan Bentuknya!</p>
         <Button asChild className="start-button">
           <Link to="/main/$level" params={{ level: target }}>
