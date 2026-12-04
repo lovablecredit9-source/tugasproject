@@ -19,7 +19,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
-import avatar from "@/assets/characters/avatar.webp.asset.json";
+import { avatarOf } from "@/lib/game/avatars";
+import { AvatarPicker } from "./AvatarPicker";
 import { MISSION_TARGET, missionToday, playerLevel, xpInLevel, XP_PER_PLAYER_LEVEL } from "@/lib/game/data";
 import { ProgressProvider, useProgress } from "@/lib/game/progress";
 import { Input } from "@/components/ui/input";
@@ -104,22 +105,25 @@ export function GameShell({ children }: { children: ReactNode }) {
 function ProfileSetup() {
   const { progress, ready, createProfile } = useProgress();
   const [name, setName] = useState("");
+  const [pick, setPick] = useState("segitiga");
   const open = ready && !progress.name;
   return (
     <Dialog open={open}>
       <DialogContent className="game-dialog profile-setup" onInteractOutside={(e) => e.preventDefault()} onEscapeKeyDown={(e) => e.preventDefault()}>
-        <img src={avatar.url} alt="Avatar segitiga kuning" className="setup-avatar" />
+        <img src={avatarOf(pick).url} alt={`Avatar terpilih: ${avatarOf(pick).label}`} className="setup-avatar" />
         <DialogTitle>Halo, Petualang Baru!</DialogTitle>
         <DialogDescription>Tulis nama panggilanmu untuk memulai petualangan.</DialogDescription>
         <form
           className="setup-form"
           onSubmit={(e) => {
             e.preventDefault();
-            if (name.trim()) createProfile(name);
+            if (name.trim()) createProfile(name, pick);
           }}
         >
           <label htmlFor="player-name">Nama panggilan</label>
           <Input id="player-name" value={name} maxLength={20} autoFocus placeholder="Contoh: nama panggilanmu" onChange={(e) => setName(e.target.value)} />
+          <span>Pilih avatar</span>
+          <AvatarPicker value={pick} onChange={setPick} />
           <Button type="submit" className="start-button" disabled={!name.trim()}>
             MULAI BERMAIN
           </Button>
@@ -143,7 +147,7 @@ function Shell({ children }: { children: ReactNode }) {
       <div className={`game-app ${motion ? "" : "motion-off"}`}>
         <header className="game-header">
           <Link to="/profil" className="player-card" aria-label={`Profil ${displayName}`}>
-            <img src={avatar.url} alt={`Avatar ${displayName}`} />
+            <img src={avatarOf(progress.avatar).url} alt={`Avatar ${displayName}`} />
             <span>
               <small>Petualang</small>
               <strong>{displayName}</strong>

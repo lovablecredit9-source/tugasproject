@@ -14,9 +14,10 @@ export function HomeScreen() {
     <section className="home-screen uploaded-home">
       <div className="home-world">
         <picture>
-          <source media="(min-width: 900px)" srcSet={landscape.url} />
+          <source media="(min-width: 900px) and (orientation: landscape)" srcSet={landscape.url} />
           <img src={portrait.url} alt="Karakter segitiga kuning dan tiga teman bangun datar, papan Kenali Bangun Datar, kastil dan air terjun" fetchPriority="high" draggable={false} />
         </picture>
+        <Link to="/materi" className="board-hotspot" aria-label="Kenali Bangun Datar: buka Materi" title="Kenali Bangun Datar" />
       </div>
       <div className="mission-position">
         <MissionCard />

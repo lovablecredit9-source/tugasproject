@@ -119,3 +119,13 @@ export function missionToday(p: Progress, today = new Date().toISOString().slice
   const perfect = new Set(p.history.filter((h) => h.stars === 3 && h.date.slice(0, 10) === today).map((h) => h.level));
   return Math.min(MISSION_TARGET, perfect.size);
 }
+
+/** Ganti nama dan avatar pemain tanpa menyentuh progres permainan. */
+export function withProfile(p: Progress, name: string, avatar: string, allowed: readonly string[]): Progress {
+  const clean = name.trim().slice(0, 20);
+  return {
+    ...p,
+    name: clean || p.name,
+    avatar: allowed.includes(avatar) ? avatar : p.avatar,
+  };
+}

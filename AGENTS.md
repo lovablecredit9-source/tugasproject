@@ -40,3 +40,6 @@ use the editor.
 - Use responsive picture sources for uploaded home and map backgrounds; preserve the complete home scene and individual transparent island art so characters and terrain are not cropped.
 - Each level runs as scenes detail → explore (canvas platformer) → quiz → result inside PlayScreen; the canvas loop runs only while the explore scene is mounted and unpaused to keep low-end phones light.
 - Game sounds are synthesized with WebAudio in src/lib/game/sound.ts (no audio files); mute state lives in the progress store.
+- Player avatars live in src/lib/game/avatars.ts (asset pointers + ids) and profile edits go through withProfile in data.ts; only the avatar id is stored in progress so assets can change without breaking saves.
+- Group identity (members, NIM, course, lecturer) is fixed project data in src/lib/game/group.ts, never derived from the editable player profile.
+- Beranda keeps the scene at its natural aspect ratio anchored to the bottom, with sky colour extending above; the "Kenali Bangun Datar" board is a transparent percentage hotspot inside the image box, so picture breakpoints and hotspot CSS must use the same media query.

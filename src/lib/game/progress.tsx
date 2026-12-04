@@ -1,12 +1,14 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { applyResult, newProgress, type Progress } from "./data";
+import { applyResult, newProgress, withProfile, type Progress } from "./data";
+import { AVATAR_IDS } from "./avatars";
 import { setMuted as setSfxMuted } from "./sound";
 
 const KEY = "pbd-progress-v1";
 type Store = {
   progress: Progress;
   ready: boolean;
-  createProfile: (name: string) => void;
+  createProfile: (name: string, avatar?: string) => void;
+  updateProfile: (name: string, avatar: string) => void;
   finishLevel: (level: number, correct: number, total: number) => ReturnType<typeof applyResult>;
   reset: () => void;
   markExplored: (level: number) => void;
@@ -43,7 +45,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const store: Store = {
     progress,
     ready,
-    createProfile: (name) => save({ ...loadProgress(), name: name.trim().slice(0, 20) }),
+    createProfile: (name, avatar) => {
+      const p = loadProgress();
+      save(withProfile(p, name, avatar ?? p.avatar, AVATAR_IDS));
+    },
+    updateProfile: (name, avatar) => save(withProfile(loadProgress(), name, avatar, AVATAR_IDS)),
     finishLevel: (level, correct, total) => {
       const result = applyResult(loadProgress(), level, correct, total);
       save(result.progress);
