@@ -43,3 +43,6 @@ use the editor.
 - Player avatars live in src/lib/game/avatars.ts (asset pointers + ids) and profile edits go through withProfile in data.ts; only the avatar id is stored in progress so assets can change without breaking saves.
 - Group identity (members, NIM, course, lecturer) is fixed project data in src/lib/game/group.ts, never derived from the editable player profile.
 - Beranda keeps the scene at its natural aspect ratio anchored to the bottom, with sky colour extending above; the "Kenali Bangun Datar" board is a transparent percentage hotspot inside the image box, so picture breakpoints and hotspot CSS must use the same media query.
+- The installable Android app is the native Kotlin/Compose project in android-native/ (no WebView); the user rejected wrapper APKs, so never ship the Capacitor android/ build as the app.
+- Native game rules in android-native/.../game/ are direct ports of src/lib/game; when a rule, level or quiz changes on the web, change both and update RulesTest parity values so the two versions never diverge.
+- Native release signing reads android-native/keystore.properties (git-ignored); never commit the keystore or its passwords.

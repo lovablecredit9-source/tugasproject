@@ -7,11 +7,12 @@
 - [x] Pengujian fungsi dan tampilan mobile/tablet/desktop.
 - [x] Aset resmi dan referensi dosen diperoleh dari Google Drive.
 - [x] Revisi tampilan: Beranda satu dunia, Peta lima pulau terhubung dengan level di atas pulau, navigasi aman layar Android.
-- [ ] APK perlu dibangun ulang agar memuat tampilan baru — snapshot lama masih tampilan sebelumnya.
+- [x] Aplikasi Android native (Kotlin + Compose, tanpa WebView) dibangun: APK debug dan rilis bertanda tangan, diuji di emulator.
 - [ ] Verifikasi instalasi dan offline — menunggu penerbitan HTTPS.
 - [x] APK debug nyata dibangun dengan JDK 21/SDK 36/Gradle; memakai snapshot lokal mandiri, bukan keluaran web production.
 - [x] Identitas, tanda tangan, integritas ZIP, lima halaman, sepuluh aset resmi, dan navigasi paket diverifikasi; APK disediakan sebagai unduhan.
-- [ ] Uji pemasangan dan pembukaan native — emulator tanpa akselerasi belum menyelesaikan boot; perlu HP atau emulator siap.
+- [x] Uji pemasangan dan pembukaan di emulator Android 9 berhasil (profil, Beranda, Peta, eksplorasi, kuis, hasil, simpan ulang).
+- [ ] Uji di HP Android fisik (kelancaran animasi dan suara) — menunggu pengguna.
 
 - [x] Audit: profil pertama, saldo 0, 30 level bisa dimainkan, progres tersimpan, Beranda penuh
 - [x] Lima tahap permainan nyata (peta → detail → eksplorasi platformer → kuis 5 soal → hasil) untuk 30 level; bot membuktikan semua level dapat diselesaikan.
