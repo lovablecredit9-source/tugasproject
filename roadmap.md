@@ -1,7 +1,9 @@
 # Pengembangan game
-- [ ] Pengumpulan: verifikasi repository GitHub yang sudah ada, jadikan PUBLIC, perbarui README, commit sumber terbaru.
-- [ ] Pengumpulan: buat dan periksa ZIP sumber lengkap dengan salinan gambar, sertakan APK native dan laporan status.
-- [ ] GitHub Release v1.0.0 dengan APK native (menunggu verifikasi repository dan commit).
+- [x] Pengumpulan: repository tugasproject terverifikasi, PUBLIC dan terbuka tanpa login; README terbaru dan sumber disimpan untuk sinkronisasi GitHub.
+- [x] Pengumpulan: ZIP sumber 311 berkas dan 30 salinan gambar diperiksa; APK native rilis yang sudah tersedia diperiksa integritasnya.
+- [x] GitHub Release v1.0.0 dibuat pada commit GitHub terverifikasi 0642b72; tag tidak dipindahkan.
+- [ ] Unggah APK/ZIP ke lampiran GitHub Release — endpoint unggahan melalui koneksi GitHub mengembalikan HTTP 404; kedua file tersedia di Files.
+- [ ] Verifikasi commit dokumentasi final pada GitHub — sinkronisasi platform berlangsung setelah giliran selesai; commit GitHub terakhir yang diperiksa adalah 0642b72.
 - [x] Gunakan sembilan unggahan baru: latar Beranda/Peta HP dan desktop serta lima pulau terpisah; sembilan tes lulus dan layar 360/375/390/412/1280 diverifikasi.
 - [x] Beranda, peta lima pulau, navigasi dan interaksi.
 - [x] Halaman prestasi, materi, profil, dan pengaturan.
