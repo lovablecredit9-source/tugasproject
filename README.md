@@ -1,94 +1,131 @@
-# Petualangan Bangun Datar
+# PETUALANGAN BANGUN DATAR
 
-Game edukasi petualangan berbahasa Indonesia untuk anak SD kelas 2–3. **Jelajahi Dunia, Temukan Bentuknya!**
+**Jelajahi Dunia, Temukan Bentuknya!**
 
-## Tujuan pembelajaran
-Mengenal persegi, persegi panjang, segitiga, lingkaran, sisi dan sudut, serta bentuk dalam kehidupan sehari-hari.
+Petualangan Bangun Datar merupakan aplikasi game edukasi interaktif untuk membantu siswa SD kelas 2–3 mempelajari berbagai bangun datar melalui aktivitas petualangan, eksplorasi, pengumpulan bentuk, permainan, dan kuis.
+
+- Website: https://tugasproject.lovable.app
+- Repository kelompok: https://github.com/lovablecredit9-source/tugasproject
+- Aplikasi Android mandiri: proyek **`android-native/`**, Kotlin + Jetpack Compose, **bukan WebView**.
+
+## Identitas kelompok
+
+**Kelompok Karyawan**
+
+| Anggota | NIM |
+| --- | --- |
+| Agung Fitriadi | 2483207003 |
+| Khoniatul Mubarokah | 2483207041 |
+| Irwan Efendi | 2483207075 |
+
+**Mata Kuliah:** Pemrograman Mobile  
+**Dosen Pengampu:** Uli Rizki, M.Kom.
+
+Identitas kelompok adalah data tetap, terpisah dari nama dan avatar pemain.
+
+## Tujuan aplikasi
+
+Mengenalkan persegi, persegi panjang, segitiga, lingkaran, sisi dan sudut, serta bentuk geometri dalam kehidupan sehari-hari.
+
+## Fitur yang tersedia
+
+- Beranda dengan latar portrait/landscape, logo unggahan, dan papan interaktif menuju Materi.
+- Peta lima pulau dan 30 level: Pulau Bentuk 1–6, Hutan Segi Empat 7–12, Pegunungan Segitiga 13–18, Danau Lingkaran 19–24, Kastil Geometri 25–30.
+- Alur peta → detail → eksplorasi → lima soal kuis → hasil dan hadiah.
+- Karakter berjalan dan melompat, gravitasi, platform, tabrakan, rintangan, koleksi bentuk, nyawa, checkpoint, dan bendera akhir.
+- Kontrol sentuh/keyboard, jeda, ulang, suara sintetis dan mute.
+- Profil dengan nama yang dapat diubah, sembilan avatar, XP, bintang, diamond, riwayat, koleksi dan prestasi.
+- Pemain baru: Level 1, XP 0, Bintang 0, Diamond 0; level berikutnya dibuka melalui penyelesaian permainan, hadiah pengulangan tidak digandakan.
+- Materi, Prestasi, Profil, Pengaturan dan lima menu navigasi.
+- Website menyesuaikan HP/desktop; PWA dikonfigurasi untuk instalasi dan cache, tetapi instalasi/offline domain terbit masih perlu pengujian tersendiri.
+- Android native memuat gambar, navigasi, gameplay dan penyimpanan lokal tanpa bergantung pada website.
 
 ## Teknologi
-React 19, TypeScript, Vite, TanStack Start/Router, Tailwind CSS, vite-plugin-pwa, Capacitor Android. Kerangka bawaan TanStack dipertahankan; tidak ada App.tsx/router tambahan.
 
-## Fitur dan status
-- Beranda dan peta dengan lima pulau menggunakan gambar asli dosen.
-- Navigasi Beranda/Peta/Prestasi/Materi/Profil, pengaturan, informasi misi dan koleksi.
-- Level pertama dapat dipilih; level lain memberi informasi terkunci. Gameplay lengkap belum disediakan pada tahap pertama.
-- Profil, saldo, misi, koleksi, dan lencana merupakan data contoh, bukan kemajuan tersimpan.
-- Instalasi web dengan dialog browser bila tersedia; petunjuk manual bila tidak.
-- PWA offline dikonfigurasi untuk halaman publik dan gambar yang telah dibuka. Tidak aktif di pratinjau Lovable.
-- **APK debug nyata telah dibangun dengan Gradle** dan disediakan sebagai lampiran unduhan. Ini paket debug dari snapshot keluaran lokal yang sudah dikompilasi, bukan build web production/release. Website dan desain tidak diubah.
-- Pusat unduhan dalam game belum dihubungkan ke hosting APK; gunakan lampiran file yang diberikan, bukan tombol yang masih nonaktif.
+**Web:** React 19, TypeScript, Vite, TanStack Start/Router, Tailwind CSS v4, Vitest, vite-plugin-pwa.  
+**Android:** Kotlin, Jetpack Compose, Navigation Compose, Canvas, SharedPreferences, AudioTrack, Gradle, Robolectric/JUnit.
 
-## Struktur
-```
-src/routes/              halaman dan judul masing-masing
-src/components/game/     tampilan dan kontrol game
-src/lib/game/            data contoh, aturan, pengujian
-src/assets/              karakter, background, pulau, maps, buttons,
-                         icons, decorations, logo, sounds
-src/lib/pwa.ts           pendaftaran offline dengan pengamanan pratinjau
-public/                  manifest dan favicon
-scripts/prepare-android.mjs
-capacitor.config.ts
-```
+Folder `android/` dan konfigurasi Capacitor adalah peninggalan percobaan lama; **bukan aplikasi yang dikumpulkan**. Gunakan `android-native/` untuk APK mandiri.
 
-## Menjalankan
+## Menjalankan website
+
+Butuh Node.js 22+ dan npm, atau Bun dengan lockfile `bun.lock`.
+
 ```sh
-npm install
-npm run dev
-npm run test
-npm run build
-npm run preview
+git clone https://github.com/lovablecredit9-source/tugasproject.git
+cd tugasproject
+bun install --frozen-lockfile
+bun run dev
 ```
-Build website menggunakan pipeline TanStack bawaan. Halaman publik diprerender ke dist/client. Jangan menambahkan rahasia atau mengganti berkas generated route tree.
 
-## Aset resmi
-Sumber: folder Google Drive dosen `18JvpvQAJYU2sWdVokLbijEkRob5aglIw`. Beranda, avatar, dan lima pulau diambil dari gambar resmi. Logo tulisan Beranda dan ikon aplikasi (favicon, PWA, launcher Android) memakai dua gambar logo final yang diunggah kelompok. Potongan beranda mempertahankan karakter; pulau asli tidak digambar ulang. Sebagian aset pulau berupa potongan referensi yang sudah berisi label dan node; kontrol interaktif terpisah berada di bawah pulau. Asset JSON menunjuk gambar pada CDN; PNG asli tidak diregangkan. Untuk penggantian manual, masukkan gambar ke kategori aset, unggah dengan lovable-assets, lalu gunakan .url dari pointer yang dihasilkan. Jangan menghapus pointer tanpa menghapus aset melalui CLI.
+Alternatif: `npm install` lalu `npm run dev`. Repository menggunakan `bun.lock`, bukan package-lock.
 
-## Instalasi dan offline
-Terbitkan aplikasi di HTTPS. Pada Chrome Android, buka Profil → Install Sekarang. Jika dialog tidak didukung, gunakan menu ⋮ → Instal aplikasi/Tambahkan ke layar utama. Ikon dan mode standalone disediakan oleh manifest; splash mengikuti kemampuan sistem. Buka halaman dan gambar saat online terlebih dahulu sebelum mencoba offline. Offline dan dialog instalasi **belum diverifikasi pada domain terbit**. Pratinjau sengaja tidak mendaftarkan service worker.
-
-## Android Studio dan APK
-### APK debug yang dihasilkan
-- Hasil: `android/app/build/outputs/apk/debug/app-debug.apk`.
-- App ID: `com.petualanganbangundatar.game`; nama: Petualangan Bangun Datar; minimum Android 7.0 (API 24).
-- Build: `assembleDebug` berhasil dengan JDK 21, Android SDK 36, dan Gradle 8.14.3. Tanda tangan debug diverifikasi dengan `apksigner`.
-- Keluaran production hosted dilaporkan berhasil oleh pemeriksaan Lovable, tetapi berkas hasilnya tidak tersedia di terminal dan URL preview mengembalikan 401. Tidak menjalankan ulang build website secara manual di sandbox.
-- Sebagai pengganti **khusus APK debug**, `scripts/snapshot-android.mjs` mengambil HTML lima halaman, chunk yang sudah dikompilasi, gambar resmi, dan font dari pratinjau lokal; menonaktifkan transport reload dan mengarahkan pemuatan halaman ke chunk lokal. Tidak memerlukan server pratinjau setelah dikemas. Jangan gunakan snapshot sebagai rilis production.
-- Isi APK diperiksa lewat `python3 scripts/verify-apk.py`; Beranda → Mulai → Peta, lima pulau, level terbuka/terkunci, seluruh menu dan pengaturan diuji dari isi paket tanpa server game; tidak ditemukan error JavaScript. Sembilan tes aturan/navigasi lulus.
-- APK berukuran 7.859.822 byte (7,50 MiB), SHA-256 `3ea85676b71a5d0842d1597e271529461618786e7d070123cd8f0411f288dde3`. Salinan unduhan bernama `Petualangan-Bangun-Datar-debug.apk`.
-- **Pemasangan dan pembukaan native belum terverifikasi**: emulator tersedia tetapi boot tanpa akselerasi belum selesai; percobaan install belum dapat mengakses layanan package Android. Pengujian pada HP tetap diperlukan. Jangan menyimpulkan kompatibilitas semua HP dari keberhasilan Gradle atau pengujian browser.
-- Instalasi HP: unduh lampiran APK, buka file, lalu izinkan "Instal aplikasi tidak dikenal" untuk browser/pengelola berkas bila diminta. Paket debug untuk pengujian, bukan distribusi Play Store.
-
-Untuk mengulangi paket debug lokal ketika keluaran production belum tersedia:
 ```sh
-node scripts/snapshot-android.mjs
-npx cap sync android
-cd android
+bun run test --maxWorkers=2
+bun run build
+bun run preview
+```
+
+Build mengikuti pipeline TanStack Start. Jangan mengganti server build hosted dengan bundle Capacitor lama.
+
+### Gambar web ketika dijalankan di luar Lovable
+
+Pointer `src/assets/**/*.asset.json` menyimpan identitas gambar resmi dan jalur `/__l5e/assets-v1/`. Di Lovable, jalur ini dilayani oleh hosting. Untuk clone di komputer sendiri, unduh salinan gambar ke `public/` sebelum menjalankan website:
+
+```sh
+node scripts/materialize-assets.mjs
+```
+
+Script hanya membaca pointer dan mengunduh gambar dari website resmi; tidak menggambar ulang atau mengubah pointer. Dalam ZIP pengumpulan, gambar sudah disertakan pada jalur `public/__l5e/assets-v1/`, sehingga tidak perlu diunduh lagi. Gambar serta font Android sudah berada di `android-native/app/src/main/res/`.
+
+## Struktur folder
+
+```text
+src/routes/                 halaman TanStack dan metadata
+src/components/game/        layar, peta, eksplorasi dan kontrol web
+src/lib/game/               aturan, profil/progres, soal, peta, fisika, suara
+src/assets/                 pointer logo, latar, pulau, karakter dan avatar
+src/lib/pwa.ts              registrasi offline dengan pengamanan preview
+public/                     favicon, manifest dan gambar lokal hasil materialisasi
+android-native/             aplikasi Android Kotlin/Compose yang dikumpulkan
+android/                    percobaan Capacitor lama, tidak digunakan sebagai APK
+scripts/                    materialisasi gambar dan alat packaging lama
+README.md                   informasi pengumpulan dan menjalankan proyek
+roadmap.md                  pekerjaan selesai dan verifikasi yang masih tertunda
+```
+
+## Android native
+
+Buka folder `android-native/` di Android Studio. Butuh JDK 17+ dan Android SDK 35; Gradle wrapper disertakan. Minimum Android 7.0 (API 24), ID `com.petualanganbangundatar.game`.
+
+```sh
+cd android-native
+./gradlew testDebugUnitTest
 ./gradlew assembleDebug
 ```
-Pada Windows gunakan `gradlew.bat assembleDebug`. Snapshot hanya boleh dibuat ketika server lokal berjalan dan `dist/client/index.html` production belum tersedia. Paket production tetap mengikuti langkah berikut.
 
-Pasang Node.js, Android Studio, Android SDK dan JDK sesuai persyaratan Capacitor 8.
+APK debug: `android-native/app/build/outputs/apk/debug/app-debug.apk`. Di Windows, gunakan Android Studio atau jalankan wrapper melalui WSL.
+
+Rilis bertanda tangan membutuhkan **kunci milik kelompok** serta `android-native/keystore.properties` yang disimpan pribadi; keduanya tidak disertakan pada repository/ZIP. Lihat `android-native/README.md`. Jangan membuat kunci baru untuk memperbarui aplikasi yang sudah terpasang dengan kunci lama.
+
 ```sh
-npm install @capacitor/core @capacitor/cli @capacitor/android
-npm run build
-node scripts/prepare-android.mjs
-npx cap add android
-npx cap sync android
-npx cap open android
+./gradlew assembleRelease
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell am start -n com.petualanganbangundatar.game/.MainActivity
 ```
-Jalankan `cap add` **hanya jika folder android belum ada**. Persiapan menyalin HTML/aset client ke dist dan mengunduh gambar resmi ke jalur lokal. Unduhan harus berhasil sebelum sync. Jangan menyebarkan dist hasil packaging Android sebagai pengganti keluaran website.
 
-- Emulator: Android Studio → Device Manager → buat perangkat → Run.
-- HP: aktifkan Developer Options dan USB debugging, hubungkan USB, izinkan komputer, pilih perangkat lalu Run.
-- Debug APK: Build → Build App Bundle(s)/APK(s) → Build APK(s), atau `cd android && ./gradlew assembleDebug`. Hasil biasanya `android/app/build/outputs/apk/debug/app-debug.apk`.
-- Release: Build → Generate Signed App Bundle/APK → APK → buat/pilih keystore → release. Simpan keystore dan password di luar repository.
-- Ikon/splash native: ikon mipmap dan resources splash memakai gambar karakter resmi. Konfigurasi plugin SplashScreen/StatusBar telah disediakan; hasil native perlu diperiksa pada perangkat.
-- Tombol kembali Android harus diuji pada navigasi dan dialog; sistem riwayat web digunakan. Belum diuji pada emulator/HP.
-- Publikasikan APK nyata ke storage setelah build berhasil, lalu aktifkan tautan unduh dengan URL file yang benar. Jangan membuat tautan palsu.
+APK native debug/rilis dengan logo terbaru telah dibuat pada 4 Desember 2026 dan disediakan sebagai lampiran pengumpulan. Tidak dibangun ulang hanya untuk pembaruan dokumentasi ini. Laporan pengujian sebelumnya mencatat pemasangan di emulator Android 9, navigasi, profil, gerak/lompat/koleksi, kuis, hasil dan penyimpanan. Eksplorasi penuh dibuktikan bot 30 level; bukan permainan manual sampai bendera di emulator. Kelancaran suara/animasi di HP fisik belum diverifikasi.
 
-## Pengujian
-`npm run test` menguji aturan awal, level terkunci, batas PWA, navigasi dan hook mobile. Periksa Beranda → Mulai → Peta → Level 1 → level terkunci → kembali; kelima tab; pengaturan; pusat unduhan. Uji 360px, tablet, dan desktop; pastikan tidak ada horizontal scroll atau navigasi menutup konten. Setelah publikasi, uji instalasi, standalone, offline, pembaruan dan `/~oauth` yang tidak dicache. APK harus diuji terpisah.
+## Penyimpanan dan batasan
 
-## GitHub
-Hubungkan satu repository public untuk kelompok melalui Lovable. Commit source, pointer aset, konfigurasi dan dokumentasi; jangan commit node_modules, dist, token, password, keystore atau local.properties. APK debug disediakan sebagai file unduhan terpisah, bukan dimasukkan ke repository source.
+- Web: satu penyimpanan lokal browser melalui progress store.
+- Android: SharedPreferences lokal native.
+- Tidak ada akun/backend bersama: progres web dan APK **tidak otomatis disinkronkan**.
+- Suara dihasilkan kode; tidak ada file audio yang perlu diunduh.
+- Gambar resmi dosen dan logo unggahan dipertahankan. Avatar tambahan dibuat pada tahap sebelumnya; bukan semua avatar berasal dari dosen.
+
+## Keamanan dan pengumpulan
+
+Jangan mengunggah `.env`, token, password, `local.properties`, keystore, `keystore.properties`, `node_modules`, cache atau hasil build. Root `.gitignore` dikelola platform; pengecualian Android ada di `android-native/.gitignore`. Periksa daftar berkas yang akan di-commit sebelum publikasi.
+
+ZIP memuat sumber dari commit yang dicatat dalam laporan pengumpulan, ditambah salinan gambar resmi pada jalur pointer agar dapat dijalankan kembali. APK dibagikan terpisah dari sumber. Status publik, commit GitHub, Release dan ukuran/hash lampiran harus mengikuti hasil verifikasi, bukan asumsi dari adanya konfigurasi.

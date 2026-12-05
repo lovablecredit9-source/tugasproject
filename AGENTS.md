@@ -47,3 +47,4 @@ use the editor.
 - Native game rules in android-native/.../game/ are direct ports of src/lib/game; when a rule, level or quiz changes on the web, change both and update RulesTest parity values so the two versions never diverge.
 - Native release signing reads android-native/keystore.properties (git-ignored); never commit the keystore or its passwords.
 - Brand art comes only from the user's two uploads: the transparent wordmark (Beranda title, web and native) and the square app icon (favicon, PWA, Android launcher/adaptive/splash); regenerate sizes from those sources, never redraw or combine them.
+- Source exports use tracked files only, exclude credentials/caches/build output, and materialize asset pointers into the archive's public directory with scripts/materialize-assets.mjs; this keeps clones runnable outside Lovable without changing hosted asset identity.
